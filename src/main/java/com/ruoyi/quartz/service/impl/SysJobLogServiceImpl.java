@@ -1,5 +1,9 @@
 package com.ruoyi.quartz.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -27,7 +31,13 @@ public class SysJobLogServiceImpl implements ISysJobLogService
     @Override
     public List<SysJobLog> selectJobLogList(SysJobLog jobLog)
     {
-        return jobLogMapper.selectJobLogList(jobLog);
+        return selectJobLogList(PageUtils.allPage(), jobLog);
+    }
+
+    @Override
+    public List<SysJobLog> selectJobLogList(IPage<SysJobLog> page, SysJobLog jobLog)
+    {
+        return jobLogMapper.selectJobLogList(page, jobLog);
     }
 
     /**

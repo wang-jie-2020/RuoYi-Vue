@@ -1,5 +1,7 @@
 package com.ruoyi.generator.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import java.util.Map;
 import com.ruoyi.generator.domain.GenTable;
@@ -26,6 +28,8 @@ public interface IGenTableService
      * @return 数据库表集合
      */
     public List<GenTable> selectDbTableList(GenTable genTable);
+
+    public List<GenTable> selectDbTableList(IPage<GenTable> page, GenTable genTable);
 
     /**
      * 查询据库列表
@@ -127,4 +131,7 @@ public interface IGenTableService
      * @param genTable 业务信息
      */
     public void validateEdit(GenTable genTable);
+
+    public List<GenTable> selectGenTableList(IPage<GenTable> page, GenTable genTable);
+
 }

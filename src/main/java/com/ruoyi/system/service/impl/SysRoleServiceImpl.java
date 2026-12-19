@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -53,9 +57,16 @@ public class SysRoleServiceImpl implements ISysRoleService
      */
     @Override
     @DataScope(deptAlias = "d")
-    public List<SysRole> selectRoleList(SysRole role)
+public List<SysRole> selectRoleList(SysRole role)
     {
-        return roleMapper.selectRoleList(role);
+        return selectRoleList(PageUtils.allPage(), role);
+    }
+
+    @DataScope(deptAlias = "d")
+    @Override
+    public List<SysRole> selectRoleList(IPage<SysRole> page, SysRole role)
+    {
+        return roleMapper.selectRoleList(page, role);
     }
 
     /**

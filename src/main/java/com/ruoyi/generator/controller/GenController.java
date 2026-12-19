@@ -1,5 +1,6 @@
 package com.ruoyi.generator.controller;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,9 +58,9 @@ public class GenController extends BaseController
     @GetMapping("/list")
     public TableDataInfo genList(GenTable genTable)
     {
-        startPage();
-        List<GenTable> list = genTableService.selectGenTableList(genTable);
-        return getDataTable(list);
+        Page<GenTable> page = getPage();
+        page.setRecords(genTableService.selectGenTableList(page, genTable));
+        return getDataTable(page);
     }
 
     /**
@@ -86,9 +87,9 @@ public class GenController extends BaseController
     @GetMapping("/db/list")
     public TableDataInfo dataList(GenTable genTable)
     {
-        startPage();
-        List<GenTable> list = genTableService.selectDbTableList(genTable);
-        return getDataTable(list);
+        Page<GenTable> page = getPage();
+        page.setRecords(genTableService.selectDbTableList(page, genTable));
+        return getDataTable(page);
     }
 
     /**

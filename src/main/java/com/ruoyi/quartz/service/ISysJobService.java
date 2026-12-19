@@ -1,5 +1,7 @@
 package com.ruoyi.quartz.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import org.quartz.SchedulerException;
 import com.ruoyi.common.exception.job.TaskException;
@@ -99,4 +101,7 @@ public interface ISysJobService
      * @return 结果
      */
     public boolean checkCronExpressionIsValid(String cronExpression);
+
+    public List<SysJob> selectJobList(IPage<SysJob> page, SysJob job);
+
 }

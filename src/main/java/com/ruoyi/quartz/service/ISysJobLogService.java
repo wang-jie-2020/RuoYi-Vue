@@ -1,5 +1,7 @@
 package com.ruoyi.quartz.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import com.ruoyi.quartz.domain.SysJobLog;
 
@@ -53,4 +55,7 @@ public interface ISysJobLogService
      * 清空任务日志
      */
     public void cleanJobLog();
+
+    public List<SysJobLog> selectJobLogList(IPage<SysJobLog> page, SysJobLog jobLog);
+
 }

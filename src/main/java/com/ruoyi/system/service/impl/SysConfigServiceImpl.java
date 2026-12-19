@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.Collection;
 import java.util.List;
 import javax.annotation.PostConstruct;
@@ -105,7 +109,13 @@ public class SysConfigServiceImpl implements ISysConfigService
     @Override
     public List<SysConfig> selectConfigList(SysConfig config)
     {
-        return configMapper.selectConfigList(config);
+        return selectConfigList(PageUtils.allPage(), config);
+    }
+
+    @Override
+    public List<SysConfig> selectConfigList(IPage<SysConfig> page, SysConfig config)
+    {
+        return configMapper.selectConfigList(page, config);
     }
 
     /**
@@ -174,7 +184,7 @@ public class SysConfigServiceImpl implements ISysConfigService
     @Override
     public void loadingConfigCache()
     {
-        List<SysConfig> configsList = configMapper.selectConfigList(new SysConfig());
+        List<SysConfig> configsList = configMapper.selectConfigList(PageUtils.allPage(), new SysConfig());
         for (SysConfig config : configsList)
         {
             redisCache.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());

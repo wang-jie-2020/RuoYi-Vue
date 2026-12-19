@@ -1,6 +1,8 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
 import com.ruoyi.system.domain.SysUserPost;
 
 /**
@@ -8,7 +10,7 @@ import com.ruoyi.system.domain.SysUserPost;
  * 
  * @author ruoyi
  */
-public interface SysUserPostMapper
+public interface SysUserPostMapper extends MPJBaseMapper<SysUserPost>
 {
     /**
      * 通过用户ID删除用户和岗位关联

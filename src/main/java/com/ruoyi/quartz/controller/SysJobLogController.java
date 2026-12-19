@@ -1,5 +1,6 @@
 package com.ruoyi.quartz.controller;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,9 +39,9 @@ public class SysJobLogController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(SysJobLog sysJobLog)
     {
-        startPage();
-        List<SysJobLog> list = jobLogService.selectJobLogList(sysJobLog);
-        return getDataTable(list);
+        Page<SysJobLog> page = getPage();
+        page.setRecords(jobLogService.selectJobLogList(page, sysJobLog));
+        return getDataTable(page);
     }
 
     /**

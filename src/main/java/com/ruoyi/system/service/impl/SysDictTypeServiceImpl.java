@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +54,13 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
     @Override
     public List<SysDictType> selectDictTypeList(SysDictType dictType)
     {
-        return dictTypeMapper.selectDictTypeList(dictType);
+        return selectDictTypeList(PageUtils.allPage(), dictType);
+    }
+
+    @Override
+    public List<SysDictType> selectDictTypeList(IPage<SysDictType> page, SysDictType dictType)
+    {
+        return dictTypeMapper.selectDictTypeList(page, dictType);
     }
 
     /**
@@ -139,7 +149,7 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
     {
         SysDictData dictData = new SysDictData();
         dictData.setStatus("0");
-        Map<String, List<SysDictData>> dictDataMap = dictDataMapper.selectDictDataList(dictData).stream().collect(Collectors.groupingBy(SysDictData::getDictType));
+        Map<String, List<SysDictData>> dictDataMap = dictDataMapper.selectDictDataList(PageUtils.allPage(), dictData).stream().collect(Collectors.groupingBy(SysDictData::getDictType));
         for (Map.Entry<String, List<SysDictData>> entry : dictDataMap.entrySet())
         {
             DictUtils.setDictCache(entry.getKey(), entry.getValue().stream().sorted(Comparator.comparing(SysDictData::getDictSort)).collect(Collectors.toList()));

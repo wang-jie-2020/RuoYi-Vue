@@ -1,5 +1,6 @@
 package com.ruoyi.web.controller.monitor;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,9 +40,9 @@ public class SysLogininforController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(SysLogininfor logininfor)
     {
-        startPage();
-        List<SysLogininfor> list = logininforService.selectLogininforList(logininfor);
-        return getDataTable(list);
+        Page<SysLogininfor> page = getPage();
+        page.setRecords(logininforService.selectLogininforList(page, logininfor));
+        return getDataTable(page);
     }
 
     @Log(title = "登录日志", businessType = BusinessType.EXPORT)

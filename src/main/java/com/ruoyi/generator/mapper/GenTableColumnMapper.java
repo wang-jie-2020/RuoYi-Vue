@@ -1,6 +1,8 @@
 package com.ruoyi.generator.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
 import com.ruoyi.generator.domain.GenTableColumn;
 
 /**
@@ -8,7 +10,7 @@ import com.ruoyi.generator.domain.GenTableColumn;
  * 
  * @author ruoyi
  */
-public interface GenTableColumnMapper
+public interface GenTableColumnMapper extends MPJBaseMapper<GenTableColumn>
 {
     /**
      * 根据表名称查询列信息

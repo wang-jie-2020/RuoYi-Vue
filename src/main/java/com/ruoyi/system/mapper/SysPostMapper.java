@@ -1,6 +1,9 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
+import org.apache.ibatis.annotations.Param;
 import com.ruoyi.system.domain.SysPost;
 
 /**
@@ -8,7 +11,7 @@ import com.ruoyi.system.domain.SysPost;
  * 
  * @author ruoyi
  */
-public interface SysPostMapper
+public interface SysPostMapper extends MPJBaseMapper<SysPost>
 {
     /**
      * 查询岗位数据集合
@@ -16,7 +19,7 @@ public interface SysPostMapper
      * @param post 岗位信息
      * @return 岗位数据集合
      */
-    public List<SysPost> selectPostList(SysPost post);
+    public List<SysPost> selectPostList(IPage<SysPost> page, @Param("post") SysPost post);
 
     /**
      * 查询所有岗位

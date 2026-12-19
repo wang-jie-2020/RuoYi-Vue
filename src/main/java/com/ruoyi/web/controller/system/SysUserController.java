@@ -1,5 +1,6 @@
 package com.ruoyi.web.controller.system;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletResponse;
@@ -60,9 +61,9 @@ public class SysUserController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(SysUser user)
     {
-        startPage();
-        List<SysUser> list = userService.selectUserList(user);
-        return getDataTable(list);
+        Page<SysUser> page = getPage();
+        page.setRecords(userService.selectUserList(page, user));
+        return getDataTable(page);
     }
 
     @Log(title = "用户管理", businessType = BusinessType.EXPORT)

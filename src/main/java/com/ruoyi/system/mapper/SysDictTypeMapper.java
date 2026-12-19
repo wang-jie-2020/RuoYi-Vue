@@ -1,6 +1,9 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
+import org.apache.ibatis.annotations.Param;
 import com.ruoyi.common.core.domain.entity.SysDictType;
 
 /**
@@ -8,7 +11,7 @@ import com.ruoyi.common.core.domain.entity.SysDictType;
  * 
  * @author ruoyi
  */
-public interface SysDictTypeMapper
+public interface SysDictTypeMapper extends MPJBaseMapper<SysDictType>
 {
     /**
      * 根据条件分页查询字典类型
@@ -16,7 +19,7 @@ public interface SysDictTypeMapper
      * @param dictType 字典类型信息
      * @return 字典类型集合信息
      */
-    public List<SysDictType> selectDictTypeList(SysDictType dictType);
+    public List<SysDictType> selectDictTypeList(IPage<SysDictType> page, @Param("dictType") SysDictType dictType);
 
     /**
      * 根据所有字典类型

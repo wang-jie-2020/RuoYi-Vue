@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,7 +32,13 @@ public class SysDictDataServiceImpl implements ISysDictDataService
     @Override
     public List<SysDictData> selectDictDataList(SysDictData dictData)
     {
-        return dictDataMapper.selectDictDataList(dictData);
+        return selectDictDataList(PageUtils.allPage(), dictData);
+    }
+
+    @Override
+    public List<SysDictData> selectDictDataList(IPage<SysDictData> page, SysDictData dictData)
+    {
+        return dictDataMapper.selectDictDataList(page, dictData);
     }
 
     /**

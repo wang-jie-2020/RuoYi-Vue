@@ -1,5 +1,8 @@
 package com.ruoyi.generator.domain;
 
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableField;
 import java.util.List;
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
@@ -13,11 +16,13 @@ import com.ruoyi.common.utils.StringUtils;
  * 
  * @author ruoyi
  */
+@TableName("gen_table")
 public class GenTable extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
+    @TableId("table_id")
     private Long tableId;
 
     /** 表名称 */
@@ -78,6 +83,7 @@ public class GenTable extends BaseEntity
 
     /** 表列信息 */
     @Valid
+    @TableField(exist = false)
     private List<GenTableColumn> columns;
 
     /** 其它生成选项 */

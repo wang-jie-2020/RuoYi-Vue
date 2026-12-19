@@ -1,5 +1,9 @@
 package com.ruoyi.generator.service;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -73,9 +77,15 @@ public class GenTableServiceImpl implements IGenTableService
      * @return 业务集合
      */
     @Override
-    public List<GenTable> selectGenTableList(GenTable genTable)
+public List<GenTable> selectGenTableList(GenTable genTable)
     {
-        return genTableMapper.selectGenTableList(genTable);
+        return selectGenTableList(PageUtils.allPage(), genTable);
+    }
+
+    @Override
+    public List<GenTable> selectGenTableList(IPage<GenTable> page, GenTable genTable)
+    {
+        return genTableMapper.selectGenTableList(page, genTable);
     }
 
     /**
@@ -85,9 +95,15 @@ public class GenTableServiceImpl implements IGenTableService
      * @return 数据库表集合
      */
     @Override
-    public List<GenTable> selectDbTableList(GenTable genTable)
+public List<GenTable> selectDbTableList(GenTable genTable)
     {
-        return genTableMapper.selectDbTableList(genTable);
+        return selectDbTableList(PageUtils.allPage(), genTable);
+    }
+
+    @Override
+    public List<GenTable> selectDbTableList(IPage<GenTable> page, GenTable genTable)
+    {
+        return genTableMapper.selectDbTableList(page, genTable);
     }
 
     /**

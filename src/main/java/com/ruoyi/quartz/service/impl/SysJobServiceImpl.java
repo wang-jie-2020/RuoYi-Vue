@@ -1,5 +1,9 @@
 package com.ruoyi.quartz.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import javax.annotation.PostConstruct;
 import org.quartz.JobDataMap;
@@ -54,7 +58,13 @@ public class SysJobServiceImpl implements ISysJobService
     @Override
     public List<SysJob> selectJobList(SysJob job)
     {
-        return jobMapper.selectJobList(job);
+        return selectJobList(PageUtils.allPage(), job);
+    }
+
+    @Override
+    public List<SysJob> selectJobList(IPage<SysJob> page, SysJob job)
+    {
+        return jobMapper.selectJobList(page, job);
     }
 
     /**

@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -38,7 +42,13 @@ public class SysOperLogServiceImpl implements ISysOperLogService
     @Override
     public List<SysOperLog> selectOperLogList(SysOperLog operLog)
     {
-        return operLogMapper.selectOperLogList(operLog);
+        return selectOperLogList(PageUtils.allPage(), operLog);
+    }
+
+    @Override
+    public List<SysOperLog> selectOperLogList(IPage<SysOperLog> page, SysOperLog operLog)
+    {
+        return operLogMapper.selectOperLogList(page, operLog);
     }
 
     /**

@@ -1,5 +1,7 @@
 package com.ruoyi.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import com.ruoyi.system.domain.SysConfig;
 
@@ -86,4 +88,7 @@ public interface ISysConfigService
      * @return 结果
      */
     public boolean checkConfigKeyUnique(SysConfig config);
+
+    public List<SysConfig> selectConfigList(IPage<SysConfig> page, SysConfig config);
+
 }

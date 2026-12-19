@@ -1,5 +1,6 @@
 package com.ruoyi.web.controller.monitor;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,9 +36,9 @@ public class SysOperlogController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(SysOperLog operLog)
     {
-        startPage();
-        List<SysOperLog> list = operLogService.selectOperLogList(operLog);
-        return getDataTable(list);
+        Page<SysOperLog> page = getPage();
+        page.setRecords(operLogService.selectOperLogList(page, operLog));
+        return getDataTable(page);
     }
 
     @Log(title = "操作日志", businessType = BusinessType.EXPORT)

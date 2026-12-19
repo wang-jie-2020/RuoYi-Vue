@@ -1,6 +1,9 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
+import org.apache.ibatis.annotations.Param;
 import com.ruoyi.common.core.domain.entity.SysRole;
 
 /**
@@ -8,7 +11,7 @@ import com.ruoyi.common.core.domain.entity.SysRole;
  * 
  * @author ruoyi
  */
-public interface SysRoleMapper
+public interface SysRoleMapper extends MPJBaseMapper<SysRole>
 {
     /**
      * 根据条件分页查询角色数据
@@ -16,7 +19,7 @@ public interface SysRoleMapper
      * @param role 角色信息
      * @return 角色数据集合信息
      */
-    public List<SysRole> selectRoleList(SysRole role);
+    public List<SysRole> selectRoleList(IPage<SysRole> page, @Param("role") SysRole role);
 
     /**
      * 根据用户ID查询角色

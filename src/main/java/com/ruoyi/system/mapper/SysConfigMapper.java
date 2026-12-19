@@ -1,6 +1,9 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
+import org.apache.ibatis.annotations.Param;
 import com.ruoyi.system.domain.SysConfig;
 
 /**
@@ -8,7 +11,7 @@ import com.ruoyi.system.domain.SysConfig;
  * 
  * @author ruoyi
  */
-public interface SysConfigMapper
+public interface SysConfigMapper extends MPJBaseMapper<SysConfig>
 {
     /**
      * 查询参数配置信息
@@ -32,7 +35,7 @@ public interface SysConfigMapper
      * @param config 参数配置信息
      * @return 参数配置集合
      */
-    public List<SysConfig> selectConfigList(SysConfig config);
+    public List<SysConfig> selectConfigList(IPage<SysConfig> page, @Param("config") SysConfig config);
 
     /**
      * 根据键名查询参数配置信息

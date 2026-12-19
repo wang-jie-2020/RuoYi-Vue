@@ -1,6 +1,9 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
+import org.apache.ibatis.annotations.Param;
 import com.ruoyi.system.domain.SysOperLog;
 
 /**
@@ -8,7 +11,7 @@ import com.ruoyi.system.domain.SysOperLog;
  * 
  * @author ruoyi
  */
-public interface SysOperLogMapper
+public interface SysOperLogMapper extends MPJBaseMapper<SysOperLog>
 {
     /**
      * 新增操作日志
@@ -23,7 +26,7 @@ public interface SysOperLogMapper
      * @param operLog 操作日志对象
      * @return 操作日志集合
      */
-    public List<SysOperLog> selectOperLogList(SysOperLog operLog);
+    public List<SysOperLog> selectOperLogList(IPage<SysOperLog> page, @Param("operLog") SysOperLog operLog);
 
     /**
      * 批量删除系统操作日志

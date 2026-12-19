@@ -1,5 +1,7 @@
 package com.ruoyi.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import com.ruoyi.common.core.domain.entity.SysUser;
 
@@ -24,7 +26,7 @@ public interface ISysUserService
      * @param user 用户信息
      * @return 用户信息集合信息
      */
-    public List<SysUser> selectAllocatedList(SysUser user);
+    public IPage<SysUser> selectAllocatedList(IPage<SysUser> page, SysUser user);
 
     /**
      * 根据条件分页查询未分配用户角色列表
@@ -32,7 +34,7 @@ public interface ISysUserService
      * @param user 用户信息
      * @return 用户信息集合信息
      */
-    public List<SysUser> selectUnallocatedList(SysUser user);
+    public IPage<SysUser> selectUnallocatedList(IPage<SysUser> page, SysUser user);
 
     /**
      * 通过用户名查询用户
@@ -203,4 +205,7 @@ public interface ISysUserService
      * @return 结果
      */
     public String importUser(List<SysUser> userList, Boolean isUpdateSupport, String operName);
+
+    public List<SysUser> selectUserList(IPage<SysUser> page, SysUser user);
+
 }

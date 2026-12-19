@@ -1,6 +1,9 @@
 package com.ruoyi.quartz.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.github.yulichang.base.MPJBaseMapper;
+import org.apache.ibatis.annotations.Param;
 import com.ruoyi.quartz.domain.SysJobLog;
 
 /**
@@ -8,7 +11,7 @@ import com.ruoyi.quartz.domain.SysJobLog;
  * 
  * @author ruoyi
  */
-public interface SysJobLogMapper
+public interface SysJobLogMapper extends MPJBaseMapper<SysJobLog>
 {
     /**
      * 获取quartz调度器日志的计划任务
@@ -16,7 +19,7 @@ public interface SysJobLogMapper
      * @param jobLog 调度日志信息
      * @return 调度任务日志集合
      */
-    public List<SysJobLog> selectJobLogList(SysJobLog jobLog);
+    public List<SysJobLog> selectJobLogList(IPage<SysJobLog> page, @Param("jobLog") SysJobLog jobLog);
 
     /**
      * 查询所有调度任务日志

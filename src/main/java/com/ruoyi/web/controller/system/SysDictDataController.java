@@ -1,5 +1,6 @@
 package com.ruoyi.web.controller.system;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
@@ -44,9 +45,9 @@ public class SysDictDataController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(SysDictData dictData)
     {
-        startPage();
-        List<SysDictData> list = dictDataService.selectDictDataList(dictData);
-        return getDataTable(list);
+        Page<SysDictData> page = getPage();
+        page.setRecords(dictDataService.selectDictDataList(page, dictData));
+        return getDataTable(page);
     }
 
     @Log(title = "字典数据", businessType = BusinessType.EXPORT)

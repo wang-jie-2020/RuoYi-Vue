@@ -1,5 +1,7 @@
 package com.ruoyi.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import com.ruoyi.system.domain.SysOperLog;
 
@@ -45,4 +47,7 @@ public interface ISysOperLogService
      * 清空操作日志
      */
     public void cleanOperLog();
+
+    public List<SysOperLog> selectOperLogList(IPage<SysOperLog> page, SysOperLog operLog);
+
 }

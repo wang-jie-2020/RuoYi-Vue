@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -39,7 +43,13 @@ public class SysLogininforServiceImpl implements ISysLogininforService
     @Override
     public List<SysLogininfor> selectLogininforList(SysLogininfor logininfor)
     {
-        return logininforMapper.selectLogininforList(logininfor);
+        return selectLogininforList(PageUtils.allPage(), logininfor);
+    }
+
+    @Override
+    public List<SysLogininfor> selectLogininforList(IPage<SysLogininfor> page, SysLogininfor logininfor)
+    {
+        return logininforMapper.selectLogininforList(page, logininfor);
     }
 
     /**

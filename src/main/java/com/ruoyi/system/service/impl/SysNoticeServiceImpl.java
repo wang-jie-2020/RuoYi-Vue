@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -39,7 +43,13 @@ public class SysNoticeServiceImpl implements ISysNoticeService
     @Override
     public List<SysNotice> selectNoticeList(SysNotice notice)
     {
-        return noticeMapper.selectNoticeList(notice);
+        return selectNoticeList(PageUtils.allPage(), notice);
+    }
+
+    @Override
+    public List<SysNotice> selectNoticeList(IPage<SysNotice> page, SysNotice notice)
+    {
+        return noticeMapper.selectNoticeList(page, notice);
     }
 
     /**

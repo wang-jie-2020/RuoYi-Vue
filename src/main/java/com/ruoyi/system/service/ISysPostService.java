@@ -1,5 +1,7 @@
 package com.ruoyi.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import com.ruoyi.system.domain.SysPost;
 
@@ -96,4 +98,7 @@ public interface ISysPostService
      * @return 结果
      */
     public int updatePost(SysPost post);
+
+    public List<SysPost> selectPostList(IPage<SysPost> page, SysPost post);
+
 }

@@ -1,5 +1,9 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -34,7 +38,13 @@ public class SysPostServiceImpl implements ISysPostService
     @Override
     public List<SysPost> selectPostList(SysPost post)
     {
-        return postMapper.selectPostList(post);
+        return selectPostList(PageUtils.allPage(), post);
+    }
+
+    @Override
+    public List<SysPost> selectPostList(IPage<SysPost> page, SysPost post)
+    {
+        return postMapper.selectPostList(page, post);
     }
 
     /**

@@ -1,5 +1,11 @@
 package com.ruoyi.system.service.impl;
 
+import com.github.yulichang.wrapper.MPJLambdaWrapper;
+
+import com.ruoyi.common.core.page.PageUtils;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -12,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import com.ruoyi.common.annotation.DataScope;
 import com.ruoyi.common.constant.UserConstants;
+import com.ruoyi.common.core.domain.entity.SysDept;
 import com.ruoyi.common.core.domain.entity.SysRole;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.exception.ServiceException;
@@ -73,9 +80,16 @@ public class SysUserServiceImpl implements ISysUserService
      */
     @Override
     @DataScope(deptAlias = "d", userAlias = "u")
-    public List<SysUser> selectUserList(SysUser user)
+public List<SysUser> selectUserList(SysUser user)
     {
-        return userMapper.selectUserList(user);
+        return selectUserList(PageUtils.allPage(), user);
+    }
+
+    @DataScope(deptAlias = "d", userAlias = "u")
+    @Override
+    public List<SysUser> selectUserList(IPage<SysUser> page, SysUser user)
+    {
+        return userMapper.selectUserList(page, user);
     }
 
     /**
@@ -86,10 +100,46 @@ public class SysUserServiceImpl implements ISysUserService
      */
     @Override
     @DataScope(deptAlias = "d", userAlias = "u")
-    public List<SysUser> selectAllocatedList(SysUser user)
+    public IPage<SysUser> selectAllocatedList(IPage<SysUser> page, SysUser user)
     {
-        return userMapper.selectAllocatedList(user);
+        return userMapper.selectJoinPage(page, SysUser.class, allocatedUnallocatedWrapper(user, true));
     }
+
+    @Override
+    @DataScope(deptAlias = "d", userAlias = "u")
+    public IPage<SysUser> selectUnallocatedList(IPage<SysUser> page, SysUser user)
+    {
+        return userMapper.selectJoinPage(page, SysUser.class, allocatedUnallocatedWrapper(user, false));
+    }
+
+    private MPJLambdaWrapper<SysUser> allocatedUnallocatedWrapper(SysUser user, boolean allocated)
+    {
+        MPJLambdaWrapper<SysUser> wrapper = new MPJLambdaWrapper<SysUser>(SysUser.class, "u")
+                .distinct()
+                .selectAll(SysUser.class)
+                .eq(SysUser::getDelFlag, "0")
+                .leftJoin(SysDept.class, "d", SysDept::getDeptId, SysUser::getDeptId)
+                .leftJoin(SysUserRole.class, "ur", SysUserRole::getUserId, SysUser::getUserId)
+                .leftJoin(SysRole.class, "r", SysRole::getRoleId, SysUserRole::getRoleId)
+                .like(StringUtils.isNotEmpty(user.getUserName()), SysUser::getUserName, user.getUserName())
+                .like(StringUtils.isNotEmpty(user.getPhonenumber()), SysUser::getPhonenumber, user.getPhonenumber());
+        if (allocated)
+        {
+            wrapper.eq(SysRole::getRoleId, user.getRoleId());
+        }
+        else
+        {
+            wrapper.and(w -> w.ne(SysRole::getRoleId, user.getRoleId()).or().isNull(SysRole::getRoleId));
+            wrapper.notExists("select 1 from sys_user_role ur2 where ur2.user_id = u.user_id and ur2.role_id = {0}", user.getRoleId());
+        }
+        Object scope = user.getParams().get("dataScope");
+        if (scope != null && StringUtils.isNotEmpty(scope.toString()))
+        {
+            wrapper.apply(scope.toString());
+        }
+        return wrapper;
+    }
+
 
     /**
      * 根据条件分页查询未分配用户角色列表
@@ -97,12 +147,6 @@ public class SysUserServiceImpl implements ISysUserService
      * @param user 用户信息
      * @return 用户信息集合信息
      */
-    @Override
-    @DataScope(deptAlias = "d", userAlias = "u")
-    public List<SysUser> selectUnallocatedList(SysUser user)
-    {
-        return userMapper.selectUnallocatedList(user);
-    }
 
     /**
      * 通过用户名查询用户

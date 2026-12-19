@@ -1,5 +1,7 @@
 package com.ruoyi.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+
 import java.util.List;
 import com.ruoyi.common.core.domain.entity.SysDictData;
 
@@ -57,4 +59,7 @@ public interface ISysDictDataService
      * @return 结果
      */
     public int updateDictData(SysDictData dictData);
+
+    public List<SysDictData> selectDictDataList(IPage<SysDictData> page, SysDictData dictData);
+
 }
