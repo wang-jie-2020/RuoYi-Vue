@@ -21,7 +21,7 @@ import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
 import com.ruoyi.system.domain.SysConfig;
-import com.ruoyi.system.service.ISysConfigService;
+import com.ruoyi.system.service.SysConfigService;
 
 /**
  * 参数配置 信息操作处理
@@ -33,7 +33,7 @@ import com.ruoyi.system.service.ISysConfigService;
 public class SysConfigController extends BaseController
 {
     @Autowired
-    private ISysConfigService configService;
+    private SysConfigService configService;
 
     /**
      * 获取参数配置列表

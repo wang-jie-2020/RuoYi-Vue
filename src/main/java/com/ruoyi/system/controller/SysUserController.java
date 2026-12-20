@@ -28,10 +28,10 @@ import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.SecurityUtils;
 import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
-import com.ruoyi.system.service.ISysDeptService;
-import com.ruoyi.system.service.ISysPostService;
-import com.ruoyi.system.service.ISysRoleService;
-import com.ruoyi.system.service.ISysUserService;
+import com.ruoyi.system.service.SysDeptService;
+import com.ruoyi.system.service.SysPostService;
+import com.ruoyi.system.service.SysRoleService;
+import com.ruoyi.system.service.SysUserService;
 
 /**
  * 用户信息
@@ -43,16 +43,16 @@ import com.ruoyi.system.service.ISysUserService;
 public class SysUserController extends BaseController
 {
     @Autowired
-    private ISysUserService userService;
+    private SysUserService userService;
 
     @Autowired
-    private ISysRoleService roleService;
+    private SysRoleService roleService;
 
     @Autowired
-    private ISysDeptService deptService;
+    private SysDeptService deptService;
 
     @Autowired
-    private ISysPostService postService;
+    private SysPostService postService;
 
     /**
      * 获取用户列表

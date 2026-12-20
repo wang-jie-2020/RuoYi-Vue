@@ -19,7 +19,7 @@ import com.ruoyi.framework.core.domain.AjaxResult;
 import com.ruoyi.framework.core.domain.entity.SysMenu;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.StringUtils;
-import com.ruoyi.system.service.ISysMenuService;
+import com.ruoyi.system.service.SysMenuService;
 
 /**
  * 菜单信息
@@ -31,7 +31,7 @@ import com.ruoyi.system.service.ISysMenuService;
 public class SysMenuController extends BaseController
 {
     @Autowired
-    private ISysMenuService menuService;
+    private SysMenuService menuService;
 
     /**
      * 获取菜单列表

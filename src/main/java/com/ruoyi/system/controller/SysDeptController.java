@@ -20,7 +20,7 @@ import com.ruoyi.framework.core.domain.AjaxResult;
 import com.ruoyi.framework.core.domain.entity.SysDept;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.StringUtils;
-import com.ruoyi.system.service.ISysDeptService;
+import com.ruoyi.system.service.SysDeptService;
 
 /**
  * 部门信息
@@ -32,7 +32,7 @@ import com.ruoyi.system.service.ISysDeptService;
 public class SysDeptController extends BaseController
 {
     @Autowired
-    private ISysDeptService deptService;
+    private SysDeptService deptService;
 
     /**
      * 获取部门列表

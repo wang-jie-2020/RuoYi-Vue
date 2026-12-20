@@ -1,4 +1,4 @@
-package com.ruoyi.system.service.impl;
+package com.ruoyi.system.service;
 
 import com.ruoyi.framework.core.page.PageUtils;
 
@@ -27,7 +27,7 @@ import com.ruoyi.system.mapper.SysRoleDeptMapper;
 import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysRoleMenuMapper;
 import com.ruoyi.system.mapper.SysUserRoleMapper;
-import com.ruoyi.system.service.ISysRoleService;
+
 
 /**
  * 角色 业务层处理
@@ -35,7 +35,7 @@ import com.ruoyi.system.service.ISysRoleService;
  * @author ruoyi
  */
 @Service
-public class SysRoleServiceImpl implements ISysRoleService
+public class SysRoleService
 {
     @Autowired
     private SysRoleMapper roleMapper;
@@ -55,7 +55,6 @@ public class SysRoleServiceImpl implements ISysRoleService
      * @param role 角色信息
      * @return 角色数据集合信息
      */
-    @Override
     @DataScope(deptAlias = "d")
 public List<SysRole> selectRoleList(SysRole role)
     {
@@ -63,7 +62,6 @@ public List<SysRole> selectRoleList(SysRole role)
     }
 
     @DataScope(deptAlias = "d")
-    @Override
     public List<SysRole> selectRoleList(IPage<SysRole> page, SysRole role)
     {
         return roleMapper.selectRoleList(page, role);
@@ -75,7 +73,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param userId 用户ID
      * @return 角色列表
      */
-    @Override
     public List<SysRole> selectRolesByUserId(Long userId)
     {
         List<SysRole> userRoles = roleMapper.selectRolePermissionByUserId(userId);
@@ -100,7 +97,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param userId 用户ID
      * @return 权限列表
      */
-    @Override
     public Set<String> selectRolePermissionByUserId(Long userId)
     {
         List<SysRole> perms = roleMapper.selectRolePermissionByUserId(userId);
@@ -120,7 +116,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * 
      * @return 角色列表
      */
-    @Override
     public List<SysRole> selectRoleAll()
     {
         return SpringUtils.getAopProxy(this).selectRoleList(new SysRole());
@@ -132,7 +127,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param userId 用户ID
      * @return 选中角色ID列表
      */
-    @Override
     public List<Long> selectRoleListByUserId(Long userId)
     {
         return roleMapper.selectRoleListByUserId(userId);
@@ -144,7 +138,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param roleId 角色ID
      * @return 角色对象信息
      */
-    @Override
     public SysRole selectRoleById(Long roleId)
     {
         return roleMapper.selectRoleById(roleId);
@@ -156,7 +149,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param role 角色信息
      * @return 结果
      */
-    @Override
     public boolean checkRoleNameUnique(SysRole role)
     {
         Long roleId = StringUtils.isNull(role.getRoleId()) ? -1L : role.getRoleId();
@@ -174,7 +166,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param role 角色信息
      * @return 结果
      */
-    @Override
     public boolean checkRoleKeyUnique(SysRole role)
     {
         Long roleId = StringUtils.isNull(role.getRoleId()) ? -1L : role.getRoleId();
@@ -191,7 +182,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * 
      * @param role 角色信息
      */
-    @Override
     public void checkRoleAllowed(SysRole role)
     {
         if (StringUtils.isNotNull(role.getRoleId()) && role.isAdmin())
@@ -205,7 +195,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * 
      * @param roleIds 角色id
      */
-    @Override
     public void checkRoleDataScope(Long... roleIds)
     {
         if (!SysUser.isAdmin(SecurityUtils.getUserId()))
@@ -229,7 +218,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param roleId 角色ID
      * @return 结果
      */
-    @Override
     public int countUserRoleByRoleId(Long roleId)
     {
         return userRoleMapper.countUserRoleByRoleId(roleId);
@@ -241,7 +229,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param role 角色信息
      * @return 结果
      */
-    @Override
     @Transactional
     public int insertRole(SysRole role)
     {
@@ -256,7 +243,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param role 角色信息
      * @return 结果
      */
-    @Override
     @Transactional
     public int updateRole(SysRole role)
     {
@@ -273,7 +259,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param role 角色信息
      * @return 结果
      */
-    @Override
     public int updateRoleStatus(SysRole role)
     {
         return roleMapper.updateRole(role);
@@ -285,7 +270,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param role 角色信息
      * @return 结果
      */
-    @Override
     @Transactional
     public int authDataScope(SysRole role)
     {
@@ -351,7 +335,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param roleId 角色ID
      * @return 结果
      */
-    @Override
     @Transactional
     public int deleteRoleById(Long roleId)
     {
@@ -368,7 +351,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param roleIds 需要删除的角色ID
      * @return 结果
      */
-    @Override
     @Transactional
     public int deleteRoleByIds(Long[] roleIds)
     {
@@ -395,7 +377,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param userRole 用户和角色关联信息
      * @return 结果
      */
-    @Override
     public int deleteAuthUser(SysUserRole userRole)
     {
         return userRoleMapper.deleteUserRoleInfo(userRole);
@@ -408,7 +389,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param userIds 需要取消授权的用户数据ID
      * @return 结果
      */
-    @Override
     public int deleteAuthUsers(Long roleId, Long[] userIds)
     {
         return userRoleMapper.deleteUserRoleInfos(roleId, userIds);
@@ -421,7 +401,6 @@ public List<SysRole> selectRoleList(SysRole role)
      * @param userIds 需要授权的用户数据ID
      * @return 结果
      */
-    @Override
     public int insertAuthUsers(Long roleId, Long[] userIds)
     {
         // 新增用户与角色管理

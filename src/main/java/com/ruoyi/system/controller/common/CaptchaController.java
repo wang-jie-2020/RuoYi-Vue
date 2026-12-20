@@ -18,7 +18,7 @@ import com.ruoyi.framework.core.domain.AjaxResult;
 import com.ruoyi.framework.core.redis.RedisCache;
 import com.ruoyi.framework.utils.sign.Base64;
 import com.ruoyi.framework.utils.uuid.IdUtils;
-import com.ruoyi.system.service.ISysConfigService;
+import com.ruoyi.system.service.SysConfigService;
 
 /**
  * 验证码操作处理
@@ -38,7 +38,7 @@ public class CaptchaController
     private RedisCache redisCache;
     
     @Autowired
-    private ISysConfigService configService;
+    private SysConfigService configService;
     /**
      * 生成验证码
      */

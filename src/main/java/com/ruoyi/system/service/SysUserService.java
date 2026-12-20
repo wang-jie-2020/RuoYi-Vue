@@ -1,4 +1,4 @@
-package com.ruoyi.system.service.impl;
+package com.ruoyi.system.service;
 
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 
@@ -34,9 +34,9 @@ import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.system.mapper.SysUserPostMapper;
 import com.ruoyi.system.mapper.SysUserRoleMapper;
-import com.ruoyi.system.service.ISysConfigService;
-import com.ruoyi.system.service.ISysDeptService;
-import com.ruoyi.system.service.ISysUserService;
+import com.ruoyi.system.service.SysConfigService;
+import com.ruoyi.system.service.SysDeptService;
+
 
 /**
  * 用户 业务层处理
@@ -44,9 +44,9 @@ import com.ruoyi.system.service.ISysUserService;
  * @author ruoyi
  */
 @Service
-public class SysUserServiceImpl implements ISysUserService
+public class SysUserService
 {
-    private static final Logger log = LoggerFactory.getLogger(SysUserServiceImpl.class);
+    private static final Logger log = LoggerFactory.getLogger(SysUserService.class);
 
     @Autowired
     private SysUserMapper userMapper;
@@ -64,10 +64,10 @@ public class SysUserServiceImpl implements ISysUserService
     private SysUserPostMapper userPostMapper;
 
     @Autowired
-    private ISysConfigService configService;
+    private SysConfigService configService;
 
     @Autowired
-    private ISysDeptService deptService;
+    private SysDeptService deptService;
 
     @Autowired
     protected Validator validator;
@@ -78,7 +78,6 @@ public class SysUserServiceImpl implements ISysUserService
      * @param user 用户信息
      * @return 用户信息集合信息
      */
-    @Override
     @DataScope(deptAlias = "d", userAlias = "u")
 public List<SysUser> selectUserList(SysUser user)
     {
@@ -86,7 +85,6 @@ public List<SysUser> selectUserList(SysUser user)
     }
 
     @DataScope(deptAlias = "d", userAlias = "u")
-    @Override
     public List<SysUser> selectUserList(IPage<SysUser> page, SysUser user)
     {
         return userMapper.selectUserList(page, user);
@@ -98,14 +96,11 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 用户信息集合信息
      */
-    @Override
     @DataScope(deptAlias = "d", userAlias = "u")
     public IPage<SysUser> selectAllocatedList(IPage<SysUser> page, SysUser user)
     {
         return userMapper.selectJoinPage(page, SysUser.class, allocatedUnallocatedWrapper(user, true));
     }
-
-    @Override
     @DataScope(deptAlias = "d", userAlias = "u")
     public IPage<SysUser> selectUnallocatedList(IPage<SysUser> page, SysUser user)
     {
@@ -154,7 +149,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param userName 用户名
      * @return 用户对象信息
      */
-    @Override
     public SysUser selectUserByUserName(String userName)
     {
         return userMapper.selectUserByUserName(userName);
@@ -166,7 +160,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param userId 用户ID
      * @return 用户对象信息
      */
-    @Override
     public SysUser selectUserById(Long userId)
     {
         return userMapper.selectUserById(userId);
@@ -178,7 +171,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param userName 用户名
      * @return 结果
      */
-    @Override
     public String selectUserRoleGroup(String userName)
     {
         List<SysRole> list = roleMapper.selectRolesByUserName(userName);
@@ -195,7 +187,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param userName 用户名
      * @return 结果
      */
-    @Override
     public String selectUserPostGroup(String userName)
     {
         List<SysPost> list = postMapper.selectPostsByUserName(userName);
@@ -212,7 +203,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 结果
      */
-    @Override
     public boolean checkUserNameUnique(SysUser user)
     {
         Long userId = StringUtils.isNull(user.getUserId()) ? -1L : user.getUserId();
@@ -230,7 +220,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return
      */
-    @Override
     public boolean checkPhoneUnique(SysUser user)
     {
         Long userId = StringUtils.isNull(user.getUserId()) ? -1L : user.getUserId();
@@ -248,7 +237,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return
      */
-    @Override
     public boolean checkEmailUnique(SysUser user)
     {
         Long userId = StringUtils.isNull(user.getUserId()) ? -1L : user.getUserId();
@@ -265,7 +253,6 @@ public List<SysUser> selectUserList(SysUser user)
      * 
      * @param user 用户信息
      */
-    @Override
     public void checkUserAllowed(SysUser user)
     {
         if (StringUtils.isNotNull(user.getUserId()) && user.isAdmin())
@@ -279,7 +266,6 @@ public List<SysUser> selectUserList(SysUser user)
      * 
      * @param userId 用户id
      */
-    @Override
     public void checkUserDataScope(Long userId)
     {
         if (!SysUser.isAdmin(SecurityUtils.getUserId()))
@@ -300,7 +286,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 结果
      */
-    @Override
     @Transactional
     public int insertUser(SysUser user)
     {
@@ -319,7 +304,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 结果
      */
-    @Override
     public boolean registerUser(SysUser user)
     {
         return userMapper.insertUser(user) > 0;
@@ -331,7 +315,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 结果
      */
-    @Override
     @Transactional
     public int updateUser(SysUser user)
     {
@@ -353,7 +336,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param userId 用户ID
      * @param roleIds 角色组
      */
-    @Override
     @Transactional
     public void insertUserAuth(Long userId, Long[] roleIds)
     {
@@ -367,7 +349,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 结果
      */
-    @Override
     public int updateUserStatus(SysUser user)
     {
         return userMapper.updateUser(user);
@@ -379,7 +360,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 结果
      */
-    @Override
     public int updateUserProfile(SysUser user)
     {
         return userMapper.updateUser(user);
@@ -392,7 +372,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param avatar 头像地址
      * @return 结果
      */
-    @Override
     public boolean updateUserAvatar(String userName, String avatar)
     {
         return userMapper.updateUserAvatar(userName, avatar) > 0;
@@ -404,7 +383,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param user 用户信息
      * @return 结果
      */
-    @Override
     public int resetPwd(SysUser user)
     {
         return userMapper.updateUser(user);
@@ -417,7 +395,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param password 密码
      * @return 结果
      */
-    @Override
     public int resetUserPwd(String userName, String password)
     {
         return userMapper.resetUserPwd(userName, password);
@@ -485,7 +462,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param userId 用户ID
      * @return 结果
      */
-    @Override
     @Transactional
     public int deleteUserById(Long userId)
     {
@@ -502,7 +478,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param userIds 需要删除的用户ID
      * @return 结果
      */
-    @Override
     @Transactional
     public int deleteUserByIds(Long[] userIds)
     {
@@ -526,7 +501,6 @@ public List<SysUser> selectUserList(SysUser user)
      * @param operName 操作用户
      * @return 结果
      */
-    @Override
     public String importUser(List<SysUser> userList, Boolean isUpdateSupport, String operName)
     {
         if (StringUtils.isNull(userList) || userList.size() == 0)

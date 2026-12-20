@@ -22,7 +22,7 @@ import com.ruoyi.framework.utils.file.FileUploadUtils;
 import com.ruoyi.framework.utils.file.MimeTypeUtils;
 import com.ruoyi.framework.storage.StorageService;
 import com.ruoyi.framework.web.service.TokenService;
-import com.ruoyi.system.service.ISysUserService;
+import com.ruoyi.system.service.SysUserService;
 
 /**
  * 个人信息 业务处理
@@ -34,7 +34,7 @@ import com.ruoyi.system.service.ISysUserService;
 public class SysProfileController extends BaseController
 {
     @Autowired
-    private ISysUserService userService;
+    private SysUserService userService;
 
     @Autowired
     private StorageService storageService;

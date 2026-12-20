@@ -1,4 +1,4 @@
-package com.ruoyi.system.service.impl;
+package com.ruoyi.system.service;
 
 import com.ruoyi.framework.core.page.PageUtils;
 
@@ -20,7 +20,7 @@ import com.ruoyi.framework.utils.DictUtils;
 import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.system.mapper.SysDictDataMapper;
 import com.ruoyi.system.mapper.SysDictTypeMapper;
-import com.ruoyi.system.service.ISysDictTypeService;
+
 
 /**
  * 字典 业务层处理
@@ -28,7 +28,7 @@ import com.ruoyi.system.service.ISysDictTypeService;
  * @author ruoyi
  */
 @Service
-public class SysDictTypeServiceImpl implements ISysDictTypeService
+public class SysDictTypeService
 {
     @Autowired
     private SysDictTypeMapper dictTypeMapper;
@@ -51,13 +51,10 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * @param dictType 字典类型信息
      * @return 字典类型集合信息
      */
-    @Override
     public List<SysDictType> selectDictTypeList(SysDictType dictType)
     {
         return selectDictTypeList(PageUtils.allPage(), dictType);
     }
-
-    @Override
     public List<SysDictType> selectDictTypeList(IPage<SysDictType> page, SysDictType dictType)
     {
         return dictTypeMapper.selectDictTypeList(page, dictType);
@@ -68,7 +65,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * 
      * @return 字典类型集合信息
      */
-    @Override
     public List<SysDictType> selectDictTypeAll()
     {
         return dictTypeMapper.selectDictTypeAll();
@@ -80,7 +76,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * @param dictType 字典类型
      * @return 字典数据集合信息
      */
-    @Override
     public List<SysDictData> selectDictDataByType(String dictType)
     {
         List<SysDictData> dictDatas = DictUtils.getDictCache(dictType);
@@ -103,7 +98,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * @param dictId 字典类型ID
      * @return 字典类型
      */
-    @Override
     public SysDictType selectDictTypeById(Long dictId)
     {
         return dictTypeMapper.selectDictTypeById(dictId);
@@ -115,7 +109,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * @param dictType 字典类型
      * @return 字典类型
      */
-    @Override
     public SysDictType selectDictTypeByType(String dictType)
     {
         return dictTypeMapper.selectDictTypeByType(dictType);
@@ -126,7 +119,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * 
      * @param dictIds 需要删除的字典ID
      */
-    @Override
     public void deleteDictTypeByIds(Long[] dictIds)
     {
         for (Long dictId : dictIds)
@@ -144,7 +136,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
     /**
      * 加载字典缓存数据
      */
-    @Override
     public void loadingDictCache()
     {
         SysDictData dictData = new SysDictData();
@@ -159,7 +150,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
     /**
      * 清空字典缓存数据
      */
-    @Override
     public void clearDictCache()
     {
         DictUtils.clearDictCache();
@@ -168,7 +158,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
     /**
      * 重置字典缓存数据
      */
-    @Override
     public void resetDictCache()
     {
         clearDictCache();
@@ -181,7 +170,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * @param dict 字典类型信息
      * @return 结果
      */
-    @Override
     public int insertDictType(SysDictType dict)
     {
         int row = dictTypeMapper.insertDictType(dict);
@@ -198,7 +186,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * @param dict 字典类型信息
      * @return 结果
      */
-    @Override
     @Transactional
     public int updateDictType(SysDictType dict)
     {
@@ -219,7 +206,6 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
      * @param dict 字典类型
      * @return 结果
      */
-    @Override
     public boolean checkDictTypeUnique(SysDictType dict)
     {
         Long dictId = StringUtils.isNull(dict.getDictId()) ? -1L : dict.getDictId();

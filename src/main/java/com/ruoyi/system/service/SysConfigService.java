@@ -1,4 +1,4 @@
-package com.ruoyi.system.service.impl;
+package com.ruoyi.system.service;
 
 import com.ruoyi.framework.core.page.PageUtils;
 
@@ -17,7 +17,7 @@ import com.ruoyi.framework.exception.ServiceException;
 import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.system.domain.SysConfig;
 import com.ruoyi.system.mapper.SysConfigMapper;
-import com.ruoyi.system.service.ISysConfigService;
+
 
 /**
  * 参数配置 服务层实现
@@ -25,7 +25,7 @@ import com.ruoyi.system.service.ISysConfigService;
  * @author ruoyi
  */
 @Service
-public class SysConfigServiceImpl implements ISysConfigService
+public class SysConfigService
 {
     @Autowired
     private SysConfigMapper configMapper;
@@ -48,7 +48,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @param configId 参数配置ID
      * @return 参数配置信息
      */
-    @Override
     public SysConfig selectConfigById(Long configId)
     {
         SysConfig config = new SysConfig();
@@ -62,7 +61,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @param configKey 参数key
      * @return 参数键值
      */
-    @Override
     public String selectConfigByKey(String configKey)
     {
         String configValue = Convert.toStr(redisCache.getCacheObject(getCacheKey(configKey)));
@@ -86,7 +84,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * 
      * @return true开启，false关闭
      */
-    @Override
     public boolean selectCaptchaEnabled()
     {
         String captchaEnabled = selectConfigByKey("sys.account.captchaEnabled");
@@ -103,13 +100,10 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @param config 参数配置信息
      * @return 参数配置集合
      */
-    @Override
     public List<SysConfig> selectConfigList(SysConfig config)
     {
         return selectConfigList(PageUtils.allPage(), config);
     }
-
-    @Override
     public List<SysConfig> selectConfigList(IPage<SysConfig> page, SysConfig config)
     {
         return configMapper.selectConfigList(page, config);
@@ -121,7 +115,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @param config 参数配置信息
      * @return 结果
      */
-    @Override
     public int insertConfig(SysConfig config)
     {
         int row = configMapper.insertConfig(config);
@@ -138,7 +131,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @param config 参数配置信息
      * @return 结果
      */
-    @Override
     public int updateConfig(SysConfig config)
     {
         SysConfig temp = configMapper.selectConfigById(config.getConfigId());
@@ -160,7 +152,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * 
      * @param configIds 需要删除的参数ID
      */
-    @Override
     public void deleteConfigByIds(Long[] configIds)
     {
         for (Long configId : configIds)
@@ -178,7 +169,6 @@ public class SysConfigServiceImpl implements ISysConfigService
     /**
      * 加载参数缓存数据
      */
-    @Override
     public void loadingConfigCache()
     {
         List<SysConfig> configsList = configMapper.selectConfigList(PageUtils.allPage(), new SysConfig());
@@ -191,7 +181,6 @@ public class SysConfigServiceImpl implements ISysConfigService
     /**
      * 清空参数缓存数据
      */
-    @Override
     public void clearConfigCache()
     {
         Collection<String> keys = redisCache.keys(CacheConstants.SYS_CONFIG_KEY + "*");
@@ -201,7 +190,6 @@ public class SysConfigServiceImpl implements ISysConfigService
     /**
      * 重置参数缓存数据
      */
-    @Override
     public void resetConfigCache()
     {
         clearConfigCache();
@@ -214,7 +202,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @param config 参数配置信息
      * @return 结果
      */
-    @Override
     public boolean checkConfigKeyUnique(SysConfig config)
     {
         Long configId = StringUtils.isNull(config.getConfigId()) ? -1L : config.getConfigId();

@@ -1,4 +1,4 @@
-package com.ruoyi.system.service.impl;
+package com.ruoyi.system.service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -23,7 +23,7 @@ import com.ruoyi.system.domain.vo.RouterVo;
 import com.ruoyi.system.mapper.SysMenuMapper;
 import com.ruoyi.system.mapper.SysRoleMapper;
 import com.ruoyi.system.mapper.SysRoleMenuMapper;
-import com.ruoyi.system.service.ISysMenuService;
+
 
 /**
  * 菜单 业务层处理
@@ -31,7 +31,7 @@ import com.ruoyi.system.service.ISysMenuService;
  * @author ruoyi
  */
 @Service
-public class SysMenuServiceImpl implements ISysMenuService
+public class SysMenuService
 {
     public static final String PREMISSION_STRING = "perms[\"{0}\"]";
 
@@ -50,7 +50,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param userId 用户ID
      * @return 菜单列表
      */
-    @Override
     public List<SysMenu> selectMenuList(Long userId)
     {
         return selectMenuList(new SysMenu(), userId);
@@ -62,7 +61,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menu 菜单信息
      * @return 菜单列表
      */
-    @Override
     public List<SysMenu> selectMenuList(SysMenu menu, Long userId)
     {
         List<SysMenu> menuList = null;
@@ -85,7 +83,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param userId 用户ID
      * @return 权限列表
      */
-    @Override
     public Set<String> selectMenuPermsByUserId(Long userId)
     {
         List<String> perms = menuMapper.selectMenuPermsByUserId(userId);
@@ -106,7 +103,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param roleId 角色ID
      * @return 权限列表
      */
-    @Override
     public Set<String> selectMenuPermsByRoleId(Long roleId)
     {
         List<String> perms = menuMapper.selectMenuPermsByRoleId(roleId);
@@ -127,7 +123,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param userId 用户名称
      * @return 菜单列表
      */
-    @Override
     public List<SysMenu> selectMenuTreeByUserId(Long userId)
     {
         List<SysMenu> menus = null;
@@ -148,7 +143,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param roleId 角色ID
      * @return 选中菜单列表
      */
-    @Override
     public List<Long> selectMenuListByRoleId(Long roleId)
     {
         SysRole role = roleMapper.selectRoleById(roleId);
@@ -161,7 +155,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menus 菜单列表
      * @return 路由列表
      */
-    @Override
     public List<RouterVo> buildMenus(List<SysMenu> menus)
     {
         List<RouterVo> routers = new LinkedList<RouterVo>();
@@ -219,7 +212,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menus 菜单列表
      * @return 树结构列表
      */
-    @Override
     public List<SysMenu> buildMenuTree(List<SysMenu> menus)
     {
         List<SysMenu> returnList = new ArrayList<SysMenu>();
@@ -247,7 +239,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menus 菜单列表
      * @return 下拉树结构列表
      */
-    @Override
     public List<TreeSelect> buildMenuTreeSelect(List<SysMenu> menus)
     {
         List<SysMenu> menuTrees = buildMenuTree(menus);
@@ -260,7 +251,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menuId 菜单ID
      * @return 菜单信息
      */
-    @Override
     public SysMenu selectMenuById(Long menuId)
     {
         return menuMapper.selectMenuById(menuId);
@@ -272,7 +262,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menuId 菜单ID
      * @return 结果
      */
-    @Override
     public boolean hasChildByMenuId(Long menuId)
     {
         int result = menuMapper.hasChildByMenuId(menuId);
@@ -285,7 +274,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menuId 菜单ID
      * @return 结果
      */
-    @Override
     public boolean checkMenuExistRole(Long menuId)
     {
         int result = roleMenuMapper.checkMenuExistRole(menuId);
@@ -298,7 +286,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menu 菜单信息
      * @return 结果
      */
-    @Override
     public int insertMenu(SysMenu menu)
     {
         return menuMapper.insertMenu(menu);
@@ -310,7 +297,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menu 菜单信息
      * @return 结果
      */
-    @Override
     public int updateMenu(SysMenu menu)
     {
         return menuMapper.updateMenu(menu);
@@ -322,7 +308,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menuId 菜单ID
      * @return 结果
      */
-    @Override
     public int deleteMenuById(Long menuId)
     {
         return menuMapper.deleteMenuById(menuId);
@@ -334,7 +319,6 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param menu 菜单信息
      * @return 结果
      */
-    @Override
     public boolean checkMenuNameUnique(SysMenu menu)
     {
         Long menuId = StringUtils.isNull(menu.getMenuId()) ? -1L : menu.getMenuId();

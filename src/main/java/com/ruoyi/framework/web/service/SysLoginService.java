@@ -26,8 +26,8 @@ import com.ruoyi.framework.utils.ip.IpUtils;
 import com.ruoyi.framework.manager.AsyncManager;
 import com.ruoyi.framework.manager.factory.AsyncFactory;
 import com.ruoyi.framework.security.context.AuthenticationContextHolder;
-import com.ruoyi.system.service.ISysConfigService;
-import com.ruoyi.system.service.ISysUserService;
+import com.ruoyi.system.service.SysConfigService;
+import com.ruoyi.system.service.SysUserService;
 
 /**
  * 登录校验方法
@@ -47,10 +47,10 @@ public class SysLoginService
     private RedisCache redisCache;
     
     @Autowired
-    private ISysUserService userService;
+    private SysUserService userService;
 
     @Autowired
-    private ISysConfigService configService;
+    private SysConfigService configService;
 
     /**
      * 登录验证

@@ -1,4 +1,4 @@
-package com.ruoyi.system.service.impl;
+package com.ruoyi.system.service;
 
 import com.ruoyi.framework.core.page.PageUtils;
 
@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.system.domain.SysNotice;
 import com.ruoyi.system.mapper.SysNoticeMapper;
-import com.ruoyi.system.service.ISysNoticeService;
+
 
 /**
  * 公告 服务层实现
@@ -17,7 +17,7 @@ import com.ruoyi.system.service.ISysNoticeService;
  * @author ruoyi
  */
 @Service
-public class SysNoticeServiceImpl implements ISysNoticeService
+public class SysNoticeService
 {
     @Autowired
     private SysNoticeMapper noticeMapper;
@@ -28,7 +28,6 @@ public class SysNoticeServiceImpl implements ISysNoticeService
      * @param noticeId 公告ID
      * @return 公告信息
      */
-    @Override
     public SysNotice selectNoticeById(Long noticeId)
     {
         return noticeMapper.selectNoticeById(noticeId);
@@ -40,13 +39,10 @@ public class SysNoticeServiceImpl implements ISysNoticeService
      * @param notice 公告信息
      * @return 公告集合
      */
-    @Override
     public List<SysNotice> selectNoticeList(SysNotice notice)
     {
         return selectNoticeList(PageUtils.allPage(), notice);
     }
-
-    @Override
     public List<SysNotice> selectNoticeList(IPage<SysNotice> page, SysNotice notice)
     {
         return noticeMapper.selectNoticeList(page, notice);
@@ -58,7 +54,6 @@ public class SysNoticeServiceImpl implements ISysNoticeService
      * @param notice 公告信息
      * @return 结果
      */
-    @Override
     public int insertNotice(SysNotice notice)
     {
         return noticeMapper.insertNotice(notice);
@@ -70,7 +65,6 @@ public class SysNoticeServiceImpl implements ISysNoticeService
      * @param notice 公告信息
      * @return 结果
      */
-    @Override
     public int updateNotice(SysNotice notice)
     {
         return noticeMapper.updateNotice(notice);
@@ -82,7 +76,6 @@ public class SysNoticeServiceImpl implements ISysNoticeService
      * @param noticeId 公告ID
      * @return 结果
      */
-    @Override
     public int deleteNoticeById(Long noticeId)
     {
         return noticeMapper.deleteNoticeById(noticeId);
@@ -94,7 +87,6 @@ public class SysNoticeServiceImpl implements ISysNoticeService
      * @param noticeIds 需要删除的公告ID
      * @return 结果
      */
-    @Override
     public int deleteNoticeByIds(Long[] noticeIds)
     {
         return noticeMapper.deleteNoticeByIds(noticeIds);

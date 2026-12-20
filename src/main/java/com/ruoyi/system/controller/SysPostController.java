@@ -21,7 +21,7 @@ import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
 import com.ruoyi.system.domain.SysPost;
-import com.ruoyi.system.service.ISysPostService;
+import com.ruoyi.system.service.SysPostService;
 
 /**
  * 岗位信息操作处理
@@ -33,7 +33,7 @@ import com.ruoyi.system.service.ISysPostService;
 public class SysPostController extends BaseController
 {
     @Autowired
-    private ISysPostService postService;
+    private SysPostService postService;
 
     /**
      * 获取岗位列表

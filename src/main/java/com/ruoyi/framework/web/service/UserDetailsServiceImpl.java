@@ -13,7 +13,7 @@ import com.ruoyi.framework.enums.UserStatus;
 import com.ruoyi.framework.exception.ServiceException;
 import com.ruoyi.framework.utils.MessageUtils;
 import com.ruoyi.framework.utils.StringUtils;
-import com.ruoyi.system.service.ISysUserService;
+import com.ruoyi.system.service.SysUserService;
 
 /**
  * 用户验证处理
@@ -26,7 +26,7 @@ public class UserDetailsServiceImpl implements UserDetailsService
     private static final Logger log = LoggerFactory.getLogger(UserDetailsServiceImpl.class);
 
     @Autowired
-    private ISysUserService userService;
+    private SysUserService userService;
     
     @Autowired
     private SysPasswordService passwordService;

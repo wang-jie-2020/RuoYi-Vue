@@ -28,9 +28,9 @@ import com.ruoyi.framework.utils.poi.ExcelUtil;
 import com.ruoyi.framework.web.service.SysPermissionService;
 import com.ruoyi.framework.web.service.TokenService;
 import com.ruoyi.system.domain.SysUserRole;
-import com.ruoyi.system.service.ISysDeptService;
-import com.ruoyi.system.service.ISysRoleService;
-import com.ruoyi.system.service.ISysUserService;
+import com.ruoyi.system.service.SysDeptService;
+import com.ruoyi.system.service.SysRoleService;
+import com.ruoyi.system.service.SysUserService;
 
 /**
  * 角色信息
@@ -42,7 +42,7 @@ import com.ruoyi.system.service.ISysUserService;
 public class SysRoleController extends BaseController
 {
     @Autowired
-    private ISysRoleService roleService;
+    private SysRoleService roleService;
 
     @Autowired
     private TokenService tokenService;
@@ -51,10 +51,10 @@ public class SysRoleController extends BaseController
     private SysPermissionService permissionService;
 
     @Autowired
-    private ISysUserService userService;
+    private SysUserService userService;
 
     @Autowired
-    private ISysDeptService deptService;
+    private SysDeptService deptService;
 
     @PreAuthorize("@ss.hasPermi('system:role:list')")
     @GetMapping("/list")
