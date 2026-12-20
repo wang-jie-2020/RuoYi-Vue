@@ -7,11 +7,23 @@ ruoyi:
   # 版权年份
   copyrightYear: 2024
   # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
-  profile: D:/ruoyi/uploadPath
+  profile: ./uploadPath
   # 获取ip地址开关
   addressEnabled: false
   # 验证码类型 math 数字计算 char 字符验证
   captchaType: math
+
+# 附件存储配置：local 本地磁盘 / s3 对象存储（MinIO 等 S3 兼容实现）
+storage:
+  type: local
+  s3:
+    endpoint: http://127.0.0.1:9000
+    region: us-east-1
+    bucket: ruoyi
+    access-key: minioadmin
+    secret-key: minioadmin
+    # 外链前缀；桶设为公开读时为 http://host:9000/bucket
+    public-url: http://127.0.0.1:9000/ruoyi
 
 # 开发环境配置
 server:

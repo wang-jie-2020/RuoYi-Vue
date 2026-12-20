@@ -22,6 +22,7 @@
         <swagger.version>3.0.0</swagger.version>
         <kaptcha.version>2.3.3</kaptcha.version>
         <mybatis-plus.version>3.5.3.1</mybatis-plus.version>
+        <aws.s3.version>2.20.162</aws.s3.version>
         <mybatis-plus-join.version>1.4.6</mybatis-plus-join.version>
         <fastjson.version>2.0.53</fastjson.version>
         <commons.io.version>2.13.0</commons.io.version>        <easyexcel.version>3.3.4</easyexcel.version>
@@ -285,6 +286,13 @@
         <dependency>
             <groupId>eu.bitwalker</groupId>
             <artifactId>UserAgentUtils</artifactId>
+        </dependency>
+
+        <!-- 对象存储 S3 协议（MinIO 兼容） -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>${aws.s3.version}</version>
         </dependency>
 
         <!-- 阿里数据库连接池 -->
