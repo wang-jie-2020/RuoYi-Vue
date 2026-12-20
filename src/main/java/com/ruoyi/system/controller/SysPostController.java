@@ -1,5 +1,7 @@
 package com.ruoyi.system.controller;
 
+import com.ruoyi.framework.utils.SecurityUtils;
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
@@ -15,8 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
@@ -30,7 +32,7 @@ import com.ruoyi.system.service.SysPostService;
  */
 @RestController
 @RequestMapping("/system/post")
-public class SysPostController extends BaseController
+public class SysPostController 
 {
     @Autowired
     private SysPostService postService;
@@ -42,9 +44,9 @@ public class SysPostController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysPost> list(SysPost post)
     {
-        Page<SysPost> page = getPage();
+        Page<SysPost> page = PageUtils.getPage();
         page.setRecords(postService.selectPostList(page, post));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
     
     @Log(title = "岗位管理", businessType = BusinessType.EXPORT)
@@ -64,7 +66,7 @@ public class SysPostController extends BaseController
     @GetMapping(value = "/{postId}")
     public R<SysPost> getInfo(@PathVariable Long postId)
     {
-        return success(postService.selectPostById(postId));
+        return R.ok(postService.selectPostById(postId));
     }
 
     /**
@@ -77,13 +79,13 @@ public class SysPostController extends BaseController
     {
         if (!postService.checkPostNameUnique(post))
         {
-            return error("新增岗位'" + post.getPostName() + "'失败，岗位名称已存在");
+            return R.fail("新增岗位'" + post.getPostName() + "'失败，岗位名称已存在");
         }
         else if (!postService.checkPostCodeUnique(post))
         {
-            return error("新增岗位'" + post.getPostName() + "'失败，岗位编码已存在");
+            return R.fail("新增岗位'" + post.getPostName() + "'失败，岗位编码已存在");
         }
-        post.setCreateBy(getUsername());
+        post.setCreateBy(SecurityUtils.getUsername());
         postService.insertPost(post); return R.ok(post.getPostId());
     }
 
@@ -97,14 +99,14 @@ public class SysPostController extends BaseController
     {
         if (!postService.checkPostNameUnique(post))
         {
-            return error("修改岗位'" + post.getPostName() + "'失败，岗位名称已存在");
+            return R.fail("修改岗位'" + post.getPostName() + "'失败，岗位名称已存在");
         }
         else if (!postService.checkPostCodeUnique(post))
         {
-            return error("修改岗位'" + post.getPostName() + "'失败，岗位编码已存在");
+            return R.fail("修改岗位'" + post.getPostName() + "'失败，岗位编码已存在");
         }
-        post.setUpdateBy(getUsername());
-        return toAjax(postService.updatePost(post));
+        post.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(postService.updatePost(post));
     }
 
     /**
@@ -115,7 +117,7 @@ public class SysPostController extends BaseController
     @DeleteMapping("/{postIds}")
     public R<Void> remove(@PathVariable Long[] postIds)
     {
-        return toAjax(postService.deletePostByIds(postIds));
+        return R.toAjax(postService.deletePostByIds(postIds));
     }
 
     /**
@@ -125,6 +127,6 @@ public class SysPostController extends BaseController
     public R<List<SysPost>> optionselect()
     {
         List<SysPost> posts = postService.selectPostAll();
-        return success(posts);
+        return R.ok(posts);
     }
 }

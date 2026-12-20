@@ -1,5 +1,7 @@
 package com.ruoyi.system.controller;
 
+import com.ruoyi.framework.utils.SecurityUtils;
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,8 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.system.domain.SysNotice;
@@ -28,7 +30,7 @@ import com.ruoyi.system.service.SysNoticeService;
  */
 @RestController
 @RequestMapping("/system/notice")
-public class SysNoticeController extends BaseController
+public class SysNoticeController 
 {
     @Autowired
     private SysNoticeService noticeService;
@@ -40,9 +42,9 @@ public class SysNoticeController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysNotice> list(SysNotice notice)
     {
-        Page<SysNotice> page = getPage();
+        Page<SysNotice> page = PageUtils.getPage();
         page.setRecords(noticeService.selectNoticeList(page, notice));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     /**
@@ -52,7 +54,7 @@ public class SysNoticeController extends BaseController
     @GetMapping(value = "/{noticeId}")
     public R<SysNotice> getInfo(@PathVariable Long noticeId)
     {
-        return success(noticeService.selectNoticeById(noticeId));
+        return R.ok(noticeService.selectNoticeById(noticeId));
     }
 
     /**
@@ -63,7 +65,7 @@ public class SysNoticeController extends BaseController
     @PostMapping
     public R<Long> add(@Validated @RequestBody SysNotice notice)
     {
-        notice.setCreateBy(getUsername());
+        notice.setCreateBy(SecurityUtils.getUsername());
         noticeService.insertNotice(notice); return R.ok(notice.getNoticeId());
     }
 
@@ -75,8 +77,8 @@ public class SysNoticeController extends BaseController
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysNotice notice)
     {
-        notice.setUpdateBy(getUsername());
-        return toAjax(noticeService.updateNotice(notice));
+        notice.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(noticeService.updateNotice(notice));
     }
 
     /**
@@ -87,6 +89,6 @@ public class SysNoticeController extends BaseController
     @DeleteMapping("/{noticeIds}")
     public R<Void> remove(@PathVariable Long[] noticeIds)
     {
-        return toAjax(noticeService.deleteNoticeByIds(noticeIds));
+        return R.toAjax(noticeService.deleteNoticeByIds(noticeIds));
     }
 }

@@ -1,5 +1,7 @@
 package com.ruoyi.system.controller;
 
+import com.ruoyi.framework.utils.SecurityUtils;
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
@@ -15,13 +17,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.system.domain.vo.DeptTreeVo;
 import com.ruoyi.framework.core.domain.entity.SysDept;
 import com.ruoyi.framework.core.domain.entity.SysRole;
 import com.ruoyi.framework.core.domain.entity.SysUser;
 import com.ruoyi.framework.core.domain.model.LoginUser;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.StringUtils;
@@ -40,7 +42,7 @@ import com.ruoyi.system.service.SysUserService;
  */
 @RestController
 @RequestMapping("/system/role")
-public class SysRoleController extends BaseController
+public class SysRoleController 
 {
     @Autowired
     private SysRoleService roleService;
@@ -61,9 +63,9 @@ public class SysRoleController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysRole> list(SysRole role)
     {
-        Page<SysRole> page = getPage();
+        Page<SysRole> page = PageUtils.getPage();
         page.setRecords(roleService.selectRoleList(page, role));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     @Log(title = "角色管理", businessType = BusinessType.EXPORT)
@@ -84,7 +86,7 @@ public class SysRoleController extends BaseController
     public R<SysRole> getInfo(@PathVariable Long roleId)
     {
         roleService.checkRoleDataScope(roleId);
-        return success(roleService.selectRoleById(roleId));
+        return R.ok(roleService.selectRoleById(roleId));
     }
 
     /**
@@ -97,13 +99,13 @@ public class SysRoleController extends BaseController
     {
         if (!roleService.checkRoleNameUnique(role))
         {
-            return error("新增角色'" + role.getRoleName() + "'失败，角色名称已存在");
+            return R.fail("新增角色'" + role.getRoleName() + "'失败，角色名称已存在");
         }
         else if (!roleService.checkRoleKeyUnique(role))
         {
-            return error("新增角色'" + role.getRoleName() + "'失败，角色权限已存在");
+            return R.fail("新增角色'" + role.getRoleName() + "'失败，角色权限已存在");
         }
-        role.setCreateBy(getUsername());
+        role.setCreateBy(SecurityUtils.getUsername());
         roleService.insertRole(role); return R.ok(role.getRoleId());
 
     }
@@ -120,27 +122,27 @@ public class SysRoleController extends BaseController
         roleService.checkRoleDataScope(role.getRoleId());
         if (!roleService.checkRoleNameUnique(role))
         {
-            return error("修改角色'" + role.getRoleName() + "'失败，角色名称已存在");
+            return R.fail("修改角色'" + role.getRoleName() + "'失败，角色名称已存在");
         }
         else if (!roleService.checkRoleKeyUnique(role))
         {
-            return error("修改角色'" + role.getRoleName() + "'失败，角色权限已存在");
+            return R.fail("修改角色'" + role.getRoleName() + "'失败，角色权限已存在");
         }
-        role.setUpdateBy(getUsername());
+        role.setUpdateBy(SecurityUtils.getUsername());
         
         if (roleService.updateRole(role) > 0)
         {
             // 更新缓存用户权限
-            LoginUser loginUser = getLoginUser();
+            LoginUser loginUser = SecurityUtils.getLoginUser();
             if (StringUtils.isNotNull(loginUser.getUser()) && !loginUser.getUser().isAdmin())
             {
                 loginUser.setUser(userService.selectUserByUserName(loginUser.getUser().getUserName()));
                 loginUser.setPermissions(permissionService.getMenuPermission(loginUser.getUser()));
                 tokenService.setLoginUser(loginUser);
             }
-            return success();
+            return R.ok();
         }
-        return error("修改角色'" + role.getRoleName() + "'失败，请联系管理员");
+        return R.fail("修改角色'" + role.getRoleName() + "'失败，请联系管理员");
     }
 
     /**
@@ -153,7 +155,7 @@ public class SysRoleController extends BaseController
     {
         roleService.checkRoleAllowed(role);
         roleService.checkRoleDataScope(role.getRoleId());
-        return toAjax(roleService.authDataScope(role));
+        return R.toAjax(roleService.authDataScope(role));
     }
 
     /**
@@ -166,8 +168,8 @@ public class SysRoleController extends BaseController
     {
         roleService.checkRoleAllowed(role);
         roleService.checkRoleDataScope(role.getRoleId());
-        role.setUpdateBy(getUsername());
-        return toAjax(roleService.updateRoleStatus(role));
+        role.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(roleService.updateRoleStatus(role));
     }
 
     /**
@@ -178,7 +180,7 @@ public class SysRoleController extends BaseController
     @DeleteMapping("/{roleIds}")
     public R<Void> remove(@PathVariable Long[] roleIds)
     {
-        return toAjax(roleService.deleteRoleByIds(roleIds));
+        return R.toAjax(roleService.deleteRoleByIds(roleIds));
     }
 
     /**
@@ -188,7 +190,7 @@ public class SysRoleController extends BaseController
     @GetMapping("/optionselect")
     public R<List<SysRole>> optionselect()
     {
-        return success(roleService.selectRoleAll());
+        return R.ok(roleService.selectRoleAll());
     }
 
     /**
@@ -198,9 +200,9 @@ public class SysRoleController extends BaseController
     @GetMapping("/authUser/allocatedList")
     public TableDataInfo<SysUser> allocatedList(SysUser user)
     {
-        Page<SysUser> page = getPage();
+        Page<SysUser> page = PageUtils.getPage();
         userService.selectAllocatedList(page, user);
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     /**
@@ -210,9 +212,9 @@ public class SysRoleController extends BaseController
     @GetMapping("/authUser/unallocatedList")
     public TableDataInfo<SysUser> unallocatedList(SysUser user)
     {
-        Page<SysUser> page = getPage();
+        Page<SysUser> page = PageUtils.getPage();
         userService.selectUnallocatedList(page, user);
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     /**
@@ -223,7 +225,7 @@ public class SysRoleController extends BaseController
     @PutMapping("/authUser/cancel")
     public R<Void> cancelAuthUser(@RequestBody SysUserRole userRole)
     {
-        return toAjax(roleService.deleteAuthUser(userRole));
+        return R.toAjax(roleService.deleteAuthUser(userRole));
     }
 
     /**
@@ -234,7 +236,7 @@ public class SysRoleController extends BaseController
     @PutMapping("/authUser/cancelAll")
     public R<Void> cancelAuthUserAll(Long roleId, Long[] userIds)
     {
-        return toAjax(roleService.deleteAuthUsers(roleId, userIds));
+        return R.toAjax(roleService.deleteAuthUsers(roleId, userIds));
     }
 
     /**
@@ -246,7 +248,7 @@ public class SysRoleController extends BaseController
     public R<Void> selectAuthUserAll(Long roleId, Long[] userIds)
     {
         roleService.checkRoleDataScope(roleId);
-        return toAjax(roleService.insertAuthUsers(roleId, userIds));
+        return R.toAjax(roleService.insertAuthUsers(roleId, userIds));
     }
 
     /**

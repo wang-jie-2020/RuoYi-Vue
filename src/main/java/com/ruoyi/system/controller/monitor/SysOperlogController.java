@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
@@ -27,7 +27,7 @@ import com.ruoyi.system.service.SysOperLogService;
  */
 @RestController
 @RequestMapping("/monitor/operlog")
-public class SysOperlogController extends BaseController
+public class SysOperlogController 
 {
     @Autowired
     private SysOperLogService operLogService;
@@ -36,9 +36,9 @@ public class SysOperlogController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysOperLog> list(SysOperLog operLog)
     {
-        Page<SysOperLog> page = getPage();
+        Page<SysOperLog> page = PageUtils.getPage();
         page.setRecords(operLogService.selectOperLogList(page, operLog));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     @Log(title = "操作日志", businessType = BusinessType.EXPORT)
@@ -56,7 +56,7 @@ public class SysOperlogController extends BaseController
     @DeleteMapping("/{operIds}")
     public R<Void> remove(@PathVariable Long[] operIds)
     {
-        return toAjax(operLogService.deleteOperLogByIds(operIds));
+        return R.toAjax(operLogService.deleteOperLogByIds(operIds));
     }
 
     @Log(title = "操作日志", businessType = BusinessType.CLEAN)
@@ -65,6 +65,6 @@ public class SysOperlogController extends BaseController
     public R<Void> clean()
     {
         operLogService.cleanOperLog();
-        return success();
+        return R.ok();
     }
 }

@@ -66,6 +66,16 @@ public class R<T> implements Serializable
         return restResult(data, FAIL, msg);
     }
 
+    public static <T> R<T> toAjax(int rows)
+    {
+        return rows > 0 ? R.ok() : R.fail();
+    }
+
+    public static <T> R<T> toAjax(boolean result)
+    {
+        return result ? R.ok() : R.fail();
+    }
+
     public static <T> R<T> fail(int code, String msg)
     {
         return restResult(null, code, msg);

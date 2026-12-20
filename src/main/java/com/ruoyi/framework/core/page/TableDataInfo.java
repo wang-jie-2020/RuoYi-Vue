@@ -37,6 +37,16 @@ public class TableDataInfo<T> implements Serializable
      * @param list 列表数据
      * @param total 总记录数
      */
+    public static <T> TableDataInfo<T> of(com.baomidou.mybatisplus.core.metadata.IPage<T> page)
+    {
+        TableDataInfo<T> rsp = new TableDataInfo<>();
+        rsp.setCode(com.ruoyi.framework.constant.HttpStatus.SUCCESS);
+        rsp.setMsg("查询成功");
+        rsp.setRows(page.getRecords());
+        rsp.setTotal(page.getTotal());
+        return rsp;
+    }
+
     public TableDataInfo(List<T> list, long total)
     {
         this.rows = list;

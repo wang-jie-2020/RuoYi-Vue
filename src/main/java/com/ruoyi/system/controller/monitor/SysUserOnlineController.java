@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
 import com.ruoyi.framework.constant.CacheConstants;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.framework.constant.HttpStatus;
 import com.ruoyi.framework.core.domain.model.LoginUser;
@@ -31,7 +30,7 @@ import com.ruoyi.system.service.SysUserOnlineService;
  */
 @RestController
 @RequestMapping("/monitor/online")
-public class SysUserOnlineController extends BaseController
+public class SysUserOnlineController 
 {
     @Autowired
     private SysUserOnlineService userOnlineService;
@@ -84,6 +83,6 @@ public class SysUserOnlineController extends BaseController
     public R<Void> forceLogout(@PathVariable String tokenId)
     {
         redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + tokenId);
-        return success();
+        return R.ok();
     }
 }

@@ -1,5 +1,7 @@
 package com.ruoyi.system.controller;
 
+import com.ruoyi.framework.utils.SecurityUtils;
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +18,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.framework.core.domain.entity.SysDictData;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.StringUtils;
@@ -33,7 +35,7 @@ import com.ruoyi.system.service.SysDictTypeService;
  */
 @RestController
 @RequestMapping("/system/dict/data")
-public class SysDictDataController extends BaseController
+public class SysDictDataController 
 {
     @Autowired
     private SysDictDataService dictDataService;
@@ -45,9 +47,9 @@ public class SysDictDataController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysDictData> list(SysDictData dictData)
     {
-        Page<SysDictData> page = getPage();
+        Page<SysDictData> page = PageUtils.getPage();
         page.setRecords(dictDataService.selectDictDataList(page, dictData));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     @Log(title = "字典数据", businessType = BusinessType.EXPORT)
@@ -67,7 +69,7 @@ public class SysDictDataController extends BaseController
     @GetMapping(value = "/{dictCode}")
     public R<SysDictData> getInfo(@PathVariable Long dictCode)
     {
-        return success(dictDataService.selectDictDataById(dictCode));
+        return R.ok(dictDataService.selectDictDataById(dictCode));
     }
 
     /**
@@ -81,7 +83,7 @@ public class SysDictDataController extends BaseController
         {
             data = new ArrayList<SysDictData>();
         }
-        return success(data);
+        return R.ok(data);
     }
 
     /**
@@ -92,7 +94,7 @@ public class SysDictDataController extends BaseController
     @PostMapping
     public R<Long> add(@Validated @RequestBody SysDictData dict)
     {
-        dict.setCreateBy(getUsername());
+        dict.setCreateBy(SecurityUtils.getUsername());
         dictDataService.insertDictData(dict); return R.ok(dict.getDictCode());
     }
 
@@ -104,8 +106,8 @@ public class SysDictDataController extends BaseController
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysDictData dict)
     {
-        dict.setUpdateBy(getUsername());
-        return toAjax(dictDataService.updateDictData(dict));
+        dict.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(dictDataService.updateDictData(dict));
     }
 
     /**
@@ -117,6 +119,6 @@ public class SysDictDataController extends BaseController
     public R<Void> remove(@PathVariable Long[] dictCodes)
     {
         dictDataService.deleteDictDataByIds(dictCodes);
-        return success();
+        return R.ok();
     }
 }

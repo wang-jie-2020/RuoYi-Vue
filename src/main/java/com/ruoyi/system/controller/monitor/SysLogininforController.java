@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
@@ -28,7 +28,7 @@ import com.ruoyi.system.service.SysLogininforService;
  */
 @RestController
 @RequestMapping("/monitor/logininfor")
-public class SysLogininforController extends BaseController
+public class SysLogininforController 
 {
     @Autowired
     private SysLogininforService logininforService;
@@ -40,9 +40,9 @@ public class SysLogininforController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysLogininfor> list(SysLogininfor logininfor)
     {
-        Page<SysLogininfor> page = getPage();
+        Page<SysLogininfor> page = PageUtils.getPage();
         page.setRecords(logininforService.selectLogininforList(page, logininfor));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     @Log(title = "登录日志", businessType = BusinessType.EXPORT)
@@ -60,7 +60,7 @@ public class SysLogininforController extends BaseController
     @DeleteMapping("/{infoIds}")
     public R<Void> remove(@PathVariable Long[] infoIds)
     {
-        return toAjax(logininforService.deleteLogininforByIds(infoIds));
+        return R.toAjax(logininforService.deleteLogininforByIds(infoIds));
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:logininfor:remove')")
@@ -69,7 +69,7 @@ public class SysLogininforController extends BaseController
     public R<Void> clean()
     {
         logininforService.cleanLogininfor();
-        return success();
+        return R.ok();
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:logininfor:unlock')")
@@ -78,6 +78,6 @@ public class SysLogininforController extends BaseController
     public R<Void> unlock(@PathVariable("userName") String userName)
     {
         passwordService.clearLoginRecordCache(userName);
-        return success();
+        return R.ok();
     }
 }

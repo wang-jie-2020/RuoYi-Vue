@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.ruoyi.framework.annotation.Log;
 import com.ruoyi.config.RuoYiConfig;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.system.domain.vo.ProfileVo;
 import com.ruoyi.framework.core.domain.entity.SysUser;
@@ -32,7 +31,7 @@ import com.ruoyi.system.service.SysUserService;
  */
 @RestController
 @RequestMapping("/system/user/profile")
-public class SysProfileController extends BaseController
+public class SysProfileController 
 {
     @Autowired
     private SysUserService userService;
@@ -49,7 +48,7 @@ public class SysProfileController extends BaseController
     @GetMapping
     public R<ProfileVo> profile()
     {
-        LoginUser loginUser = getLoginUser();
+        LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser user = loginUser.getUser();
         return R.ok(new ProfileVo(user, userService.selectUserRoleGroup(loginUser.getUsername()),
                 userService.selectUserPostGroup(loginUser.getUsername())));
@@ -62,7 +61,7 @@ public class SysProfileController extends BaseController
     @PutMapping
     public R<Void> updateProfile(@RequestBody SysUser user)
     {
-        LoginUser loginUser = getLoginUser();
+        LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser currentUser = loginUser.getUser();
         currentUser.setNickName(user.getNickName());
         currentUser.setEmail(user.getEmail());
@@ -70,19 +69,19 @@ public class SysProfileController extends BaseController
         currentUser.setSex(user.getSex());
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(currentUser))
         {
-            return error("修改用户'" + loginUser.getUsername() + "'失败，手机号码已存在");
+            return R.fail("修改用户'" + loginUser.getUsername() + "'失败，手机号码已存在");
         }
         if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(currentUser))
         {
-            return error("修改用户'" + loginUser.getUsername() + "'失败，邮箱账号已存在");
+            return R.fail("修改用户'" + loginUser.getUsername() + "'失败，邮箱账号已存在");
         }
         if (userService.updateUserProfile(currentUser) > 0)
         {
             // 更新缓存用户信息
             tokenService.setLoginUser(loginUser);
-            return success();
+            return R.ok();
         }
-        return error("修改个人信息异常，请联系管理员");
+        return R.fail("修改个人信息异常，请联系管理员");
     }
 
     /**
@@ -92,16 +91,16 @@ public class SysProfileController extends BaseController
     @PutMapping("/updatePwd")
     public R<Void> updatePwd(String oldPassword, String newPassword)
     {
-        LoginUser loginUser = getLoginUser();
+        LoginUser loginUser = SecurityUtils.getLoginUser();
         String userName = loginUser.getUsername();
         String password = loginUser.getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password))
         {
-            return error("修改密码失败，旧密码错误");
+            return R.fail("修改密码失败，旧密码错误");
         }
         if (SecurityUtils.matchesPassword(newPassword, password))
         {
-            return error("新密码不能与旧密码相同");
+            return R.fail("新密码不能与旧密码相同");
         }
         newPassword = SecurityUtils.encryptPassword(newPassword);
         if (userService.resetUserPwd(userName, newPassword) > 0)
@@ -109,9 +108,9 @@ public class SysProfileController extends BaseController
             // 更新缓存用户密码
             loginUser.getUser().setPassword(newPassword);
             tokenService.setLoginUser(loginUser);
-            return success();
+            return R.ok();
         }
-        return error("修改密码异常，请联系管理员");
+        return R.fail("修改密码异常，请联系管理员");
     }
 
     /**
@@ -123,7 +122,7 @@ public class SysProfileController extends BaseController
     {
         if (!file.isEmpty())
         {
-            LoginUser loginUser = getLoginUser();
+            LoginUser loginUser = SecurityUtils.getLoginUser();
             String avatar = storageService.store(file, "avatar");
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar))
             {
@@ -133,6 +132,6 @@ public class SysProfileController extends BaseController
                 return R.ok(avatar);
             }
         }
-        return error("上传图片异常，请联系管理员");
+        return R.fail("上传图片异常，请联系管理员");
     }
 }

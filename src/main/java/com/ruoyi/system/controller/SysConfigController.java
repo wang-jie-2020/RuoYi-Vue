@@ -1,5 +1,7 @@
 package com.ruoyi.system.controller;
 
+import com.ruoyi.framework.utils.SecurityUtils;
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
@@ -15,8 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
@@ -30,7 +32,7 @@ import com.ruoyi.system.service.SysConfigService;
  */
 @RestController
 @RequestMapping("/system/config")
-public class SysConfigController extends BaseController
+public class SysConfigController 
 {
     @Autowired
     private SysConfigService configService;
@@ -42,9 +44,9 @@ public class SysConfigController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysConfig> list(SysConfig config)
     {
-        Page<SysConfig> page = getPage();
+        Page<SysConfig> page = PageUtils.getPage();
         page.setRecords(configService.selectConfigList(page, config));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     @Log(title = "参数管理", businessType = BusinessType.EXPORT)
@@ -64,7 +66,7 @@ public class SysConfigController extends BaseController
     @GetMapping(value = "/{configId}")
     public R<SysConfig> getInfo(@PathVariable Long configId)
     {
-        return success(configService.selectConfigById(configId));
+        return R.ok(configService.selectConfigById(configId));
     }
 
     /**
@@ -73,7 +75,7 @@ public class SysConfigController extends BaseController
     @GetMapping(value = "/configKey/{configKey}")
     public R<String> getConfigKey(@PathVariable String configKey)
     {
-        return success(configService.selectConfigByKey(configKey));
+        return R.ok(null, configService.selectConfigByKey(configKey));
     }
 
     /**
@@ -86,9 +88,9 @@ public class SysConfigController extends BaseController
     {
         if (!configService.checkConfigKeyUnique(config))
         {
-            return error("新增参数'" + config.getConfigName() + "'失败，参数键名已存在");
+            return R.fail("新增参数'" + config.getConfigName() + "'失败，参数键名已存在");
         }
-        config.setCreateBy(getUsername());
+        config.setCreateBy(SecurityUtils.getUsername());
         configService.insertConfig(config); return R.ok(config.getConfigId());
     }
 
@@ -102,10 +104,10 @@ public class SysConfigController extends BaseController
     {
         if (!configService.checkConfigKeyUnique(config))
         {
-            return error("修改参数'" + config.getConfigName() + "'失败，参数键名已存在");
+            return R.fail("修改参数'" + config.getConfigName() + "'失败，参数键名已存在");
         }
-        config.setUpdateBy(getUsername());
-        return toAjax(configService.updateConfig(config));
+        config.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(configService.updateConfig(config));
     }
 
     /**
@@ -117,7 +119,7 @@ public class SysConfigController extends BaseController
     public R<Void> remove(@PathVariable Long[] configIds)
     {
         configService.deleteConfigByIds(configIds);
-        return success();
+        return R.ok();
     }
 
     /**
@@ -129,6 +131,6 @@ public class SysConfigController extends BaseController
     public R<Void> refreshCache()
     {
         configService.resetConfigCache();
-        return success();
+        return R.ok();
     }
 }

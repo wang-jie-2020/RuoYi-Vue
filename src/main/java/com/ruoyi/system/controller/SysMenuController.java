@@ -1,5 +1,7 @@
 package com.ruoyi.system.controller;
 
+import com.ruoyi.framework.utils.SecurityUtils;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -14,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
 import com.ruoyi.framework.constant.UserConstants;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.TreeSelect;
 import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.system.domain.vo.RoleMenuVo;
@@ -30,7 +31,7 @@ import com.ruoyi.system.service.SysMenuService;
  */
 @RestController
 @RequestMapping("/system/menu")
-public class SysMenuController extends BaseController
+public class SysMenuController 
 {
     @Autowired
     private SysMenuService menuService;
@@ -42,8 +43,8 @@ public class SysMenuController extends BaseController
     @GetMapping("/list")
     public R<List<SysMenu>> list(SysMenu menu)
     {
-        List<SysMenu> menus = menuService.selectMenuList(menu, getUserId());
-        return success(menus);
+        List<SysMenu> menus = menuService.selectMenuList(menu, SecurityUtils.getUserId());
+        return R.ok(menus);
     }
 
     /**
@@ -53,7 +54,7 @@ public class SysMenuController extends BaseController
     @GetMapping(value = "/{menuId}")
     public R<SysMenu> getInfo(@PathVariable Long menuId)
     {
-        return success(menuService.selectMenuById(menuId));
+        return R.ok(menuService.selectMenuById(menuId));
     }
 
     /**
@@ -62,8 +63,8 @@ public class SysMenuController extends BaseController
     @GetMapping("/treeselect")
     public R<List<TreeSelect>> treeselect(SysMenu menu)
     {
-        List<SysMenu> menus = menuService.selectMenuList(menu, getUserId());
-        return success(menuService.buildMenuTreeSelect(menus));
+        List<SysMenu> menus = menuService.selectMenuList(menu, SecurityUtils.getUserId());
+        return R.ok(menuService.buildMenuTreeSelect(menus));
     }
 
     /**
@@ -72,7 +73,7 @@ public class SysMenuController extends BaseController
     @GetMapping(value = "/roleMenuTreeselect/{roleId}")
     public R<RoleMenuVo> roleMenuTreeselect(@PathVariable("roleId") Long roleId)
     {
-        List<SysMenu> menus = menuService.selectMenuList(getUserId());
+        List<SysMenu> menus = menuService.selectMenuList(SecurityUtils.getUserId());
         return R.ok(new RoleMenuVo(menuService.selectMenuListByRoleId(roleId), menuService.buildMenuTreeSelect(menus)));
     }
 
@@ -86,13 +87,13 @@ public class SysMenuController extends BaseController
     {
         if (!menuService.checkMenuNameUnique(menu))
         {
-            return error("新增菜单'" + menu.getMenuName() + "'失败，菜单名称已存在");
+            return R.fail("新增菜单'" + menu.getMenuName() + "'失败，菜单名称已存在");
         }
         else if (UserConstants.YES_FRAME.equals(menu.getIsFrame()) && !StringUtils.ishttp(menu.getPath()))
         {
-            return error("新增菜单'" + menu.getMenuName() + "'失败，地址必须以http(s)://开头");
+            return R.fail("新增菜单'" + menu.getMenuName() + "'失败，地址必须以http(s)://开头");
         }
-        menu.setCreateBy(getUsername());
+        menu.setCreateBy(SecurityUtils.getUsername());
         menuService.insertMenu(menu); return R.ok(menu.getMenuId());
     }
 
@@ -106,18 +107,18 @@ public class SysMenuController extends BaseController
     {
         if (!menuService.checkMenuNameUnique(menu))
         {
-            return error("修改菜单'" + menu.getMenuName() + "'失败，菜单名称已存在");
+            return R.fail("修改菜单'" + menu.getMenuName() + "'失败，菜单名称已存在");
         }
         else if (UserConstants.YES_FRAME.equals(menu.getIsFrame()) && !StringUtils.ishttp(menu.getPath()))
         {
-            return error("修改菜单'" + menu.getMenuName() + "'失败，地址必须以http(s)://开头");
+            return R.fail("修改菜单'" + menu.getMenuName() + "'失败，地址必须以http(s)://开头");
         }
         else if (menu.getMenuId().equals(menu.getParentId()))
         {
-            return error("修改菜单'" + menu.getMenuName() + "'失败，上级菜单不能选择自己");
+            return R.fail("修改菜单'" + menu.getMenuName() + "'失败，上级菜单不能选择自己");
         }
-        menu.setUpdateBy(getUsername());
-        return toAjax(menuService.updateMenu(menu));
+        menu.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(menuService.updateMenu(menu));
     }
 
     /**
@@ -130,12 +131,12 @@ public class SysMenuController extends BaseController
     {
         if (menuService.hasChildByMenuId(menuId))
         {
-            return warn("存在子菜单,不允许删除");
+            return R.warn("存在子菜单,不允许删除");
         }
         if (menuService.checkMenuExistRole(menuId))
         {
-            return warn("菜单已分配,不允许删除");
+            return R.warn("菜单已分配,不允许删除");
         }
-        return toAjax(menuService.deleteMenuById(menuId));
+        return R.toAjax(menuService.deleteMenuById(menuId));
     }
 }

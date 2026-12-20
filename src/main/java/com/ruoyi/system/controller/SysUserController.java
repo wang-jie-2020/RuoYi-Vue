@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.TreeSelect;
 import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.system.domain.vo.UserAuthRoleVo;
@@ -26,6 +25,7 @@ import com.ruoyi.system.domain.vo.UserFormVo;
 import com.ruoyi.framework.core.domain.entity.SysDept;
 import com.ruoyi.framework.core.domain.entity.SysRole;
 import com.ruoyi.framework.core.domain.entity.SysUser;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.SecurityUtils;
@@ -43,7 +43,7 @@ import com.ruoyi.system.service.SysUserService;
  */
 @RestController
 @RequestMapping("/system/user")
-public class SysUserController extends BaseController
+public class SysUserController 
 {
     @Autowired
     private SysUserService userService;
@@ -64,9 +64,9 @@ public class SysUserController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysUser> list(SysUser user)
     {
-        Page<SysUser> page = getPage();
+        Page<SysUser> page = PageUtils.getPage();
         page.setRecords(userService.selectUserList(page, user));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     @Log(title = "用户管理", businessType = BusinessType.EXPORT)
@@ -86,9 +86,9 @@ public class SysUserController extends BaseController
     {
         ExcelUtil<SysUser> util = new ExcelUtil<SysUser>(SysUser.class);
         List<SysUser> userList = util.importExcel(file.getInputStream());
-        String operName = getUsername();
+        String operName = SecurityUtils.getUsername();
         String message = userService.importUser(userList, updateSupport, operName);
-        return success(message);
+        return R.ok(null, message);
     }
 
     @PostMapping("/importTemplate")
@@ -132,17 +132,17 @@ public class SysUserController extends BaseController
         roleService.checkRoleDataScope(user.getRoleIds());
         if (!userService.checkUserNameUnique(user))
         {
-            return error("新增用户'" + user.getUserName() + "'失败，登录账号已存在");
+            return R.fail("新增用户'" + user.getUserName() + "'失败，登录账号已存在");
         }
         else if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user))
         {
-            return error("新增用户'" + user.getUserName() + "'失败，手机号码已存在");
+            return R.fail("新增用户'" + user.getUserName() + "'失败，手机号码已存在");
         }
         else if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(user))
         {
-            return error("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+            return R.fail("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
-        user.setCreateBy(getUsername());
+        user.setCreateBy(SecurityUtils.getUsername());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
         userService.insertUser(user); return R.ok(user.getUserId());
     }
@@ -161,18 +161,18 @@ public class SysUserController extends BaseController
         roleService.checkRoleDataScope(user.getRoleIds());
         if (!userService.checkUserNameUnique(user))
         {
-            return error("修改用户'" + user.getUserName() + "'失败，登录账号已存在");
+            return R.fail("修改用户'" + user.getUserName() + "'失败，登录账号已存在");
         }
         else if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user))
         {
-            return error("修改用户'" + user.getUserName() + "'失败，手机号码已存在");
+            return R.fail("修改用户'" + user.getUserName() + "'失败，手机号码已存在");
         }
         else if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(user))
         {
-            return error("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+            return R.fail("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
         }
-        user.setUpdateBy(getUsername());
-        return toAjax(userService.updateUser(user));
+        user.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(userService.updateUser(user));
     }
 
     /**
@@ -183,11 +183,11 @@ public class SysUserController extends BaseController
     @DeleteMapping("/{userIds}")
     public R<Void> remove(@PathVariable Long[] userIds)
     {
-        if (ArrayUtils.contains(userIds, getUserId()))
+        if (ArrayUtils.contains(userIds, SecurityUtils.getUserId()))
         {
-            return error("当前用户不能删除");
+            return R.fail("当前用户不能删除");
         }
-        return toAjax(userService.deleteUserByIds(userIds));
+        return R.toAjax(userService.deleteUserByIds(userIds));
     }
 
     /**
@@ -201,8 +201,8 @@ public class SysUserController extends BaseController
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
-        user.setUpdateBy(getUsername());
-        return toAjax(userService.resetPwd(user));
+        user.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(userService.resetPwd(user));
     }
 
     /**
@@ -215,8 +215,8 @@ public class SysUserController extends BaseController
     {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
-        user.setUpdateBy(getUsername());
-        return toAjax(userService.updateUserStatus(user));
+        user.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(userService.updateUserStatus(user));
     }
 
     /**
@@ -242,7 +242,7 @@ public class SysUserController extends BaseController
         userService.checkUserDataScope(userId);
         roleService.checkRoleDataScope(roleIds);
         userService.insertUserAuth(userId, roleIds);
-        return success();
+        return R.ok();
     }
 
     /**
@@ -252,6 +252,6 @@ public class SysUserController extends BaseController
     @GetMapping("/deptTree")
     public R<List<TreeSelect>> deptTree(SysDept dept)
     {
-        return success(deptService.selectDeptTreeList(dept));
+        return R.ok(deptService.selectDeptTreeList(dept));
     }
 }

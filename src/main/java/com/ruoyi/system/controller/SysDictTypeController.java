@@ -1,5 +1,7 @@
 package com.ruoyi.system.controller;
 
+import com.ruoyi.framework.utils.SecurityUtils;
+
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
@@ -15,9 +17,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.framework.core.domain.entity.SysDictType;
+import com.ruoyi.framework.core.page.PageUtils;
 import com.ruoyi.framework.core.page.TableDataInfo;
 import com.ruoyi.framework.enums.BusinessType;
 import com.ruoyi.framework.utils.poi.ExcelUtil;
@@ -30,7 +32,7 @@ import com.ruoyi.system.service.SysDictTypeService;
  */
 @RestController
 @RequestMapping("/system/dict/type")
-public class SysDictTypeController extends BaseController
+public class SysDictTypeController 
 {
     @Autowired
     private SysDictTypeService dictTypeService;
@@ -39,9 +41,9 @@ public class SysDictTypeController extends BaseController
     @GetMapping("/list")
     public TableDataInfo<SysDictType> list(SysDictType dictType)
     {
-        Page<SysDictType> page = getPage();
+        Page<SysDictType> page = PageUtils.getPage();
         page.setRecords(dictTypeService.selectDictTypeList(page, dictType));
-        return getDataTable(page);
+        return TableDataInfo.of(page);
     }
 
     @Log(title = "字典类型", businessType = BusinessType.EXPORT)
@@ -61,7 +63,7 @@ public class SysDictTypeController extends BaseController
     @GetMapping(value = "/{dictId}")
     public R<SysDictType> getInfo(@PathVariable Long dictId)
     {
-        return success(dictTypeService.selectDictTypeById(dictId));
+        return R.ok(dictTypeService.selectDictTypeById(dictId));
     }
 
     /**
@@ -74,9 +76,9 @@ public class SysDictTypeController extends BaseController
     {
         if (!dictTypeService.checkDictTypeUnique(dict))
         {
-            return error("新增字典'" + dict.getDictName() + "'失败，字典类型已存在");
+            return R.fail("新增字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
-        dict.setCreateBy(getUsername());
+        dict.setCreateBy(SecurityUtils.getUsername());
         dictTypeService.insertDictType(dict); return R.ok(dict.getDictId());
     }
 
@@ -90,10 +92,10 @@ public class SysDictTypeController extends BaseController
     {
         if (!dictTypeService.checkDictTypeUnique(dict))
         {
-            return error("修改字典'" + dict.getDictName() + "'失败，字典类型已存在");
+            return R.fail("修改字典'" + dict.getDictName() + "'失败，字典类型已存在");
         }
-        dict.setUpdateBy(getUsername());
-        return toAjax(dictTypeService.updateDictType(dict));
+        dict.setUpdateBy(SecurityUtils.getUsername());
+        return R.toAjax(dictTypeService.updateDictType(dict));
     }
 
     /**
@@ -105,7 +107,7 @@ public class SysDictTypeController extends BaseController
     public R<Void> remove(@PathVariable Long[] dictIds)
     {
         dictTypeService.deleteDictTypeByIds(dictIds);
-        return success();
+        return R.ok();
     }
 
     /**
@@ -117,7 +119,7 @@ public class SysDictTypeController extends BaseController
     public R<Void> refreshCache()
     {
         dictTypeService.resetDictCache();
-        return success();
+        return R.ok();
     }
 
     /**
@@ -127,6 +129,6 @@ public class SysDictTypeController extends BaseController
     public R<List<SysDictType>> optionselect()
     {
         List<SysDictType> dictTypes = dictTypeService.selectDictTypeAll();
-        return success(dictTypes);
+        return R.ok(dictTypes);
     }
 }
