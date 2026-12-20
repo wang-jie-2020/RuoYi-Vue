@@ -24,16 +24,6 @@ public interface IGenTableService
     /**
      * 查询据库列表
      * 
-     * @param genTable 业务信息
-     * @return 数据库表集合
-     */
-    public List<GenTable> selectDbTableList(GenTable genTable);
-
-    public List<GenTable> selectDbTableList(IPage<GenTable> page, GenTable genTable);
-
-    /**
-     * 查询据库列表
-     * 
      * @param tableNames 表名称组
      * @return 数据库表集合
      */

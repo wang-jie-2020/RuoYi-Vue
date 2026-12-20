@@ -8,15 +8,6 @@ export function listTable(query) {
     params: query
   })
 }
-// 查询db数据库列表
-export function listDbTable(query) {
-  return request({
-    url: '/tool/gen/db/list',
-    method: 'get',
-    params: query
-  })
-}
-
 // 查询表详细信息
 export function getGenTable(tableId) {
   return request({
@@ -31,15 +22,6 @@ export function updateGenTable(data) {
     url: '/tool/gen',
     method: 'put',
     data: data
-  })
-}
-
-// 导入表
-export function importTable(data) {
-  return request({
-    url: '/tool/gen/importTable',
-    method: 'post',
-    params: data
   })
 }
 

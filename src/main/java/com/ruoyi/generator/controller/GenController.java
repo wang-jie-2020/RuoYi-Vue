@@ -81,18 +81,6 @@ public class GenController extends BaseController
     }
 
     /**
-     * 查询数据库列表
-     */
-    @PreAuthorize("@ss.hasPermi('tool:gen:list')")
-    @GetMapping("/db/list")
-    public TableDataInfo dataList(GenTable genTable)
-    {
-        Page<GenTable> page = getPage();
-        page.setRecords(genTableService.selectDbTableList(page, genTable));
-        return getDataTable(page);
-    }
-
-    /**
      * 查询数据表字段列表
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:list')")
@@ -104,21 +92,6 @@ public class GenController extends BaseController
         dataInfo.setRows(list);
         dataInfo.setTotal(list.size());
         return dataInfo;
-    }
-
-    /**
-     * 导入表结构（保存）
-     */
-    @PreAuthorize("@ss.hasPermi('tool:gen:import')")
-    @Log(title = "代码生成", businessType = BusinessType.IMPORT)
-    @PostMapping("/importTable")
-    public AjaxResult importTableSave(String tables)
-    {
-        String[] tableNames = Convert.toStrArray(tables);
-        // 查询表信息
-        List<GenTable> tableList = genTableService.selectDbTableListByNames(tableNames);
-        genTableService.importGenTable(tableList, SecurityUtils.getUsername());
-        return success();
     }
 
     /**

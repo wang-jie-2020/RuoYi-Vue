@@ -91,24 +91,6 @@ public List<GenTable> selectGenTableList(GenTable genTable)
     /**
      * 查询据库列表
      * 
-     * @param genTable 业务信息
-     * @return 数据库表集合
-     */
-    @Override
-public List<GenTable> selectDbTableList(GenTable genTable)
-    {
-        return selectDbTableList(PageUtils.allPage(), genTable);
-    }
-
-    @Override
-    public List<GenTable> selectDbTableList(IPage<GenTable> page, GenTable genTable)
-    {
-        return genTableMapper.selectDbTableList(page, genTable);
-    }
-
-    /**
-     * 查询据库列表
-     * 
      * @param tableNames 表名称组
      * @return 数据库表集合
      */
