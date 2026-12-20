@@ -1,6 +1,7 @@
 package com.ruoyi.generator.domain;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import javax.validation.constraints.NotBlank;
 import com.ruoyi.common.core.domain.BaseEntity;
@@ -17,7 +18,7 @@ public class GenTableColumn extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
-    @TableId("column_id")
+    @TableId(value = "column_id", type = IdType.ASSIGN_ID)
     private Long columnId;
 
     /** 归属表编号 */

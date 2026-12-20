@@ -1,6 +1,7 @@
 package com.ruoyi.quartz.domain;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.util.Date;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -20,7 +21,7 @@ public class SysJobLog extends BaseEntity
 
     /** ID */
     @Excel(name = "日志序号")
-    @TableId("job_log_id")
+    @TableId(value = "job_log_id", type = IdType.ASSIGN_ID)
     private Long jobLogId;
 
     /** 任务名称 */

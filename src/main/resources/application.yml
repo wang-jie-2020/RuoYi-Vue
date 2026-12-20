@@ -103,7 +103,7 @@ mybatis-plus:
   global-config:
     banner: false
     db-config:
-      id-type: auto
+      id-type: assign_id
 
 # Swagger配置
 swagger:
