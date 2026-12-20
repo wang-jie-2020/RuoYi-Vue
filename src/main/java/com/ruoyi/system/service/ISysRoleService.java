@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 
 import java.util.List;
 import java.util.Set;
-import com.ruoyi.common.core.domain.entity.SysRole;
+import com.ruoyi.framework.core.domain.entity.SysRole;
 import com.ruoyi.system.domain.SysUserRole;
 
 /**

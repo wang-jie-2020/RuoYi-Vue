@@ -5,12 +5,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
-import com.ruoyi.common.constant.CacheConstants;
-import com.ruoyi.common.core.domain.entity.SysUser;
-import com.ruoyi.common.core.redis.RedisCache;
-import com.ruoyi.common.exception.user.UserPasswordNotMatchException;
-import com.ruoyi.common.exception.user.UserPasswordRetryLimitExceedException;
-import com.ruoyi.common.utils.SecurityUtils;
+import com.ruoyi.framework.constant.CacheConstants;
+import com.ruoyi.framework.core.domain.entity.SysUser;
+import com.ruoyi.framework.core.redis.RedisCache;
+import com.ruoyi.framework.exception.user.UserPasswordNotMatchException;
+import com.ruoyi.framework.exception.user.UserPasswordRetryLimitExceedException;
+import com.ruoyi.framework.utils.SecurityUtils;
 import com.ruoyi.framework.security.context.AuthenticationContextHolder;
 
 /**

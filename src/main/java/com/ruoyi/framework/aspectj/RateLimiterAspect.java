@@ -13,11 +13,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.stereotype.Component;
-import com.ruoyi.common.annotation.RateLimiter;
-import com.ruoyi.common.enums.LimitType;
-import com.ruoyi.common.exception.ServiceException;
-import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.common.utils.ip.IpUtils;
+import com.ruoyi.framework.annotation.RateLimiter;
+import com.ruoyi.framework.enums.LimitType;
+import com.ruoyi.framework.exception.ServiceException;
+import com.ruoyi.framework.utils.StringUtils;
+import com.ruoyi.framework.utils.ip.IpUtils;
 
 /**
  * 限流处理

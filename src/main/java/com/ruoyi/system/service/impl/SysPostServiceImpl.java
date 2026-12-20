@@ -1,15 +1,15 @@
 package com.ruoyi.system.service.impl;
 
-import com.ruoyi.common.core.page.PageUtils;
+import com.ruoyi.framework.core.page.PageUtils;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.ruoyi.common.constant.UserConstants;
-import com.ruoyi.common.exception.ServiceException;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.constant.UserConstants;
+import com.ruoyi.framework.exception.ServiceException;
+import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.system.domain.SysPost;
 import com.ruoyi.system.mapper.SysPostMapper;
 import com.ruoyi.system.mapper.SysUserPostMapper;

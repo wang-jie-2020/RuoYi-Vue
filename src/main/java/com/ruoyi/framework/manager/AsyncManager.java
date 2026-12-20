@@ -4,8 +4,8 @@ import java.util.TimerTask;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-import com.ruoyi.common.utils.Threads;
-import com.ruoyi.common.utils.spring.SpringUtils;
+import com.ruoyi.framework.utils.Threads;
+import com.ruoyi.framework.utils.spring.SpringUtils;
 
 /**
  * 异步任务管理器

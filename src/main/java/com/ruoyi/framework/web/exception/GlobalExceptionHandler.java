@@ -11,13 +11,13 @@ import org.springframework.web.bind.MissingPathVariableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import com.ruoyi.common.constant.HttpStatus;
-import com.ruoyi.common.core.domain.AjaxResult;
-import com.ruoyi.common.core.text.Convert;
-import com.ruoyi.common.exception.DemoModeException;
-import com.ruoyi.common.exception.ServiceException;
-import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.common.utils.html.EscapeUtil;
+import com.ruoyi.framework.constant.HttpStatus;
+import com.ruoyi.framework.core.domain.AjaxResult;
+import com.ruoyi.framework.core.text.Convert;
+import com.ruoyi.framework.exception.DemoModeException;
+import com.ruoyi.framework.exception.ServiceException;
+import com.ruoyi.framework.utils.StringUtils;
+import com.ruoyi.framework.utils.html.EscapeUtil;
 
 /**
  * 全局异常处理器

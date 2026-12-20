@@ -2,7 +2,7 @@ package com.ruoyi.system.service.impl;
 
 import com.github.yulichang.wrapper.MPJLambdaWrapper;
 
-import com.ruoyi.common.core.page.PageUtils;
+import com.ruoyi.framework.core.page.PageUtils;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 
@@ -16,16 +16,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-import com.ruoyi.common.annotation.DataScope;
-import com.ruoyi.common.constant.UserConstants;
-import com.ruoyi.common.core.domain.entity.SysDept;
-import com.ruoyi.common.core.domain.entity.SysRole;
-import com.ruoyi.common.core.domain.entity.SysUser;
-import com.ruoyi.common.exception.ServiceException;
-import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.common.utils.bean.BeanValidators;
-import com.ruoyi.common.utils.spring.SpringUtils;
+import com.ruoyi.framework.annotation.DataScope;
+import com.ruoyi.framework.constant.UserConstants;
+import com.ruoyi.framework.core.domain.entity.SysDept;
+import com.ruoyi.framework.core.domain.entity.SysRole;
+import com.ruoyi.framework.core.domain.entity.SysUser;
+import com.ruoyi.framework.exception.ServiceException;
+import com.ruoyi.framework.utils.SecurityUtils;
+import com.ruoyi.framework.utils.StringUtils;
+import com.ruoyi.framework.utils.bean.BeanValidators;
+import com.ruoyi.framework.utils.spring.SpringUtils;
 import com.ruoyi.system.domain.SysPost;
 import com.ruoyi.system.domain.SysUserPost;
 import com.ruoyi.system.domain.SysUserRole;

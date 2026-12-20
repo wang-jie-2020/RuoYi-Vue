@@ -11,9 +11,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import com.ruoyi.common.core.domain.model.LoginUser;
-import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.core.domain.model.LoginUser;
+import com.ruoyi.framework.utils.SecurityUtils;
+import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.framework.web.service.TokenService;
 
 /**

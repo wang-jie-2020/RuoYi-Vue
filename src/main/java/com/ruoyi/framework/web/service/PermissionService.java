@@ -3,11 +3,11 @@ package com.ruoyi.framework.web.service;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
-import com.ruoyi.common.constant.Constants;
-import com.ruoyi.common.core.domain.entity.SysRole;
-import com.ruoyi.common.core.domain.model.LoginUser;
-import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.constant.Constants;
+import com.ruoyi.framework.core.domain.entity.SysRole;
+import com.ruoyi.framework.core.domain.model.LoginUser;
+import com.ruoyi.framework.utils.SecurityUtils;
+import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.framework.security.context.PermissionContextHolder;
 
 /**

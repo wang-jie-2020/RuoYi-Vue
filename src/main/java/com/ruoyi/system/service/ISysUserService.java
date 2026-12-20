@@ -3,7 +3,7 @@ package com.ruoyi.system.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 
 import java.util.List;
-import com.ruoyi.common.core.domain.entity.SysUser;
+import com.ruoyi.framework.core.domain.entity.SysUser;
 
 /**
  * 用户 业务层

@@ -7,12 +7,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import com.ruoyi.common.core.domain.entity.SysUser;
-import com.ruoyi.common.core.domain.model.LoginUser;
-import com.ruoyi.common.enums.UserStatus;
-import com.ruoyi.common.exception.ServiceException;
-import com.ruoyi.common.utils.MessageUtils;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.core.domain.entity.SysUser;
+import com.ruoyi.framework.core.domain.model.LoginUser;
+import com.ruoyi.framework.enums.UserStatus;
+import com.ruoyi.framework.exception.ServiceException;
+import com.ruoyi.framework.utils.MessageUtils;
+import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.system.service.ISysUserService;
 
 /**

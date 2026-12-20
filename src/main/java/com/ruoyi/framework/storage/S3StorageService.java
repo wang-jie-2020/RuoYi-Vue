@@ -12,10 +12,10 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import com.ruoyi.common.exception.file.InvalidExtensionException;
-import com.ruoyi.common.utils.file.MimeTypeUtils;
-import com.ruoyi.common.utils.uuid.IdUtils;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.exception.file.InvalidExtensionException;
+import com.ruoyi.framework.utils.file.MimeTypeUtils;
+import com.ruoyi.framework.utils.uuid.IdUtils;
+import com.ruoyi.framework.utils.StringUtils;
 
 /**
  * S3 协议对象存储（MinIO 兼容），key 规则：subDir/yyyy/MM/dd/随机名.后缀

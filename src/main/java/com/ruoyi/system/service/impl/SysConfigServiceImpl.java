@@ -1,6 +1,6 @@
 package com.ruoyi.system.service.impl;
 
-import com.ruoyi.common.core.page.PageUtils;
+import com.ruoyi.framework.core.page.PageUtils;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 
@@ -9,14 +9,14 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.ruoyi.common.annotation.DataSource;
-import com.ruoyi.common.constant.CacheConstants;
-import com.ruoyi.common.constant.UserConstants;
-import com.ruoyi.common.core.redis.RedisCache;
-import com.ruoyi.common.core.text.Convert;
-import com.ruoyi.common.enums.DataSourceType;
-import com.ruoyi.common.exception.ServiceException;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.annotation.DataSource;
+import com.ruoyi.framework.constant.CacheConstants;
+import com.ruoyi.framework.constant.UserConstants;
+import com.ruoyi.framework.core.redis.RedisCache;
+import com.ruoyi.framework.core.text.Convert;
+import com.ruoyi.framework.enums.DataSourceType;
+import com.ruoyi.framework.exception.ServiceException;
+import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.system.domain.SysConfig;
 import com.ruoyi.system.mapper.SysConfigMapper;
 import com.ruoyi.system.service.ISysConfigService;

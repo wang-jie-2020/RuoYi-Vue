@@ -4,7 +4,7 @@ import java.util.List;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.github.yulichang.base.MPJBaseMapper;
 import org.apache.ibatis.annotations.Param;
-import com.ruoyi.common.core.domain.entity.SysRole;
+import com.ruoyi.framework.core.domain.entity.SysRole;
 
 /**
  * 角色表 数据层

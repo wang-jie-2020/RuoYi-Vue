@@ -8,9 +8,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.ruoyi.common.filter.RepeatableFilter;
-import com.ruoyi.common.filter.XssFilter;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.filter.RepeatableFilter;
+import com.ruoyi.framework.filter.XssFilter;
+import com.ruoyi.framework.utils.StringUtils;
 
 /**
  * Filter配置

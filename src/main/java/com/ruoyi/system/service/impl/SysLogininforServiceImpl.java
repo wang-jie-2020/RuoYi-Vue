@@ -1,6 +1,6 @@
 package com.ruoyi.system.service.impl;
 
-import com.ruoyi.common.core.page.PageUtils;
+import com.ruoyi.framework.core.page.PageUtils;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 

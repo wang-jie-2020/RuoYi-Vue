@@ -11,13 +11,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import com.ruoyi.common.annotation.DataSource;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.framework.annotation.DataSource;
+import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.framework.datasource.DynamicDataSourceContextHolder;
 
 /**
  * 多数据源处理
- *  1.拦截标注 {@link com.ruoyi.common.annotation.DataSource}
+ *  1.拦截标注 {@link com.ruoyi.framework.annotation.DataSource}
  *  2.这里实际上只是往 {@link DynamicDataSourceContextHolder} 中防止DataSource参数
  *  3.继续阅读 {@link com.ruoyi.framework.datasource.DynamicDataSource}
  *
@@ -30,8 +30,8 @@ public class DataSourceAspect
 {
     protected Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Pointcut("@annotation(com.ruoyi.common.annotation.DataSource)"
-            + "|| @within(com.ruoyi.common.annotation.DataSource)")
+    @Pointcut("@annotation(com.ruoyi.framework.annotation.DataSource)"
+            + "|| @within(com.ruoyi.framework.annotation.DataSource)")
     public void dsPointCut()
     {
 
