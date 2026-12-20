@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.annotation.Log;
 import com.ruoyi.framework.constant.CacheConstants;
 import com.ruoyi.framework.core.controller.BaseController;
-import com.ruoyi.framework.core.domain.AjaxResult;
+import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.framework.constant.HttpStatus;
 import com.ruoyi.framework.core.domain.model.LoginUser;
 import com.ruoyi.framework.core.page.TableDataInfo;
@@ -41,7 +41,7 @@ public class SysUserOnlineController extends BaseController
 
     @PreAuthorize("@ss.hasPermi('monitor:online:list')")
     @GetMapping("/list")
-    public TableDataInfo list(String ipaddr, String userName)
+    public TableDataInfo<SysUserOnline> list(String ipaddr, String userName)
     {
         Collection<String> keys = redisCache.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
         List<SysUserOnline> userOnlineList = new ArrayList<SysUserOnline>();
@@ -81,7 +81,7 @@ public class SysUserOnlineController extends BaseController
     @PreAuthorize("@ss.hasPermi('monitor:online:forceLogout')")
     @Log(title = "在线用户", businessType = BusinessType.FORCE)
     @DeleteMapping("/{tokenId}")
-    public AjaxResult forceLogout(@PathVariable String tokenId)
+    public R<Void> forceLogout(@PathVariable String tokenId)
     {
         redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY + tokenId);
         return success();

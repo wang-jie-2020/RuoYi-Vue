@@ -15,7 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.constant.Constants;
-import com.ruoyi.framework.core.domain.AjaxResult;
+import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.system.domain.vo.UploadVo;
 import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.framework.utils.file.FileUploadUtils;
 import com.ruoyi.framework.utils.file.FileUtils;
@@ -77,22 +78,22 @@ public class CommonController
      * 通用上传请求（单个）
      */
     @PostMapping("/upload")
-    public AjaxResult uploadFile(MultipartFile file) throws Exception
+    public R<UploadVo> uploadFile(MultipartFile file) throws Exception
     {
         try
         {
             String fileName = storageService.store(file, "upload");
             String url = fileName.startsWith("http") ? fileName : serverConfig.getUrl() + fileName;
-            AjaxResult ajax = AjaxResult.success();
-            ajax.put("url", url);
-            ajax.put("fileName", fileName);
-            ajax.put("newFileName", FileUtils.getName(file.getOriginalFilename()));
-            ajax.put("originalFilename", file.getOriginalFilename());
-            return ajax;
+            UploadVo vo = new UploadVo();
+            vo.setUrl(url);
+            vo.setFileName(fileName);
+            vo.setNewFileName(FileUtils.getName(file.getOriginalFilename()));
+            vo.setOriginalFilename(file.getOriginalFilename());
+            return R.ok(vo);
         }
         catch (Exception e)
         {
-            return AjaxResult.error(e.getMessage());
+            return R.fail(e.getMessage());
         }
     }
 
@@ -100,7 +101,7 @@ public class CommonController
      * 通用上传请求（多个）
      */
     @PostMapping("/uploads")
-    public AjaxResult uploadFiles(List<MultipartFile> files) throws Exception
+    public R<List<UploadVo>> uploadFiles(List<MultipartFile> files) throws Exception
     {
         try
         {
@@ -118,16 +119,21 @@ public class CommonController
                 newFileNames.add(FileUtils.getName(file.getOriginalFilename()));
                 originalFilenames.add(file.getOriginalFilename());
             }
-            AjaxResult ajax = AjaxResult.success();
-            ajax.put("urls", StringUtils.join(urls, FILE_DELIMETER));
-            ajax.put("fileNames", StringUtils.join(fileNames, FILE_DELIMETER));
-            ajax.put("newFileNames", StringUtils.join(newFileNames, FILE_DELIMETER));
-            ajax.put("originalFilenames", StringUtils.join(originalFilenames, FILE_DELIMETER));
-            return ajax;
+            List<UploadVo> list = new ArrayList<>();
+            for (int i = 0; i < urls.size(); i++)
+            {
+                UploadVo vo = new UploadVo();
+                vo.setUrl(urls.get(i));
+                vo.setFileName(fileNames.get(i));
+                vo.setNewFileName(newFileNames.get(i));
+                vo.setOriginalFilename(originalFilenames.get(i));
+                list.add(vo);
+            }
+            return R.ok(list);
         }
         catch (Exception e)
         {
-            return AjaxResult.error(e.getMessage());
+            return R.fail(e.getMessage());
         }
     }
 

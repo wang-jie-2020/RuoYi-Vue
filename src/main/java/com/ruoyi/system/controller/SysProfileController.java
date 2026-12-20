@@ -12,7 +12,8 @@ import org.springframework.web.multipart.MultipartFile;
 import com.ruoyi.framework.annotation.Log;
 import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.core.controller.BaseController;
-import com.ruoyi.framework.core.domain.AjaxResult;
+import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.system.domain.vo.ProfileVo;
 import com.ruoyi.framework.core.domain.entity.SysUser;
 import com.ruoyi.framework.core.domain.model.LoginUser;
 import com.ruoyi.framework.enums.BusinessType;
@@ -46,14 +47,12 @@ public class SysProfileController extends BaseController
      * 个人信息
      */
     @GetMapping
-    public AjaxResult profile()
+    public R<ProfileVo> profile()
     {
         LoginUser loginUser = getLoginUser();
         SysUser user = loginUser.getUser();
-        AjaxResult ajax = AjaxResult.success(user);
-        ajax.put("roleGroup", userService.selectUserRoleGroup(loginUser.getUsername()));
-        ajax.put("postGroup", userService.selectUserPostGroup(loginUser.getUsername()));
-        return ajax;
+        return R.ok(new ProfileVo(user, userService.selectUserRoleGroup(loginUser.getUsername()),
+                userService.selectUserPostGroup(loginUser.getUsername())));
     }
 
     /**
@@ -61,7 +60,7 @@ public class SysProfileController extends BaseController
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult updateProfile(@RequestBody SysUser user)
+    public R<Void> updateProfile(@RequestBody SysUser user)
     {
         LoginUser loginUser = getLoginUser();
         SysUser currentUser = loginUser.getUser();
@@ -91,7 +90,7 @@ public class SysProfileController extends BaseController
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
     @PutMapping("/updatePwd")
-    public AjaxResult updatePwd(String oldPassword, String newPassword)
+    public R<Void> updatePwd(String oldPassword, String newPassword)
     {
         LoginUser loginUser = getLoginUser();
         String userName = loginUser.getUsername();
@@ -120,7 +119,7 @@ public class SysProfileController extends BaseController
      */
     @Log(title = "用户头像", businessType = BusinessType.UPDATE)
     @PostMapping("/avatar")
-    public AjaxResult avatar(@RequestParam("avatarfile") MultipartFile file) throws Exception
+    public R<String> avatar(@RequestParam("avatarfile") MultipartFile file) throws Exception
     {
         if (!file.isEmpty())
         {
@@ -128,12 +127,10 @@ public class SysProfileController extends BaseController
             String avatar = storageService.store(file, "avatar");
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar))
             {
-                AjaxResult ajax = AjaxResult.success();
-                ajax.put("imgUrl", avatar);
                 // 更新缓存用户头像
                 loginUser.getUser().setAvatar(avatar);
                 tokenService.setLoginUser(loginUser);
-                return ajax;
+                return R.ok(avatar);
             }
         }
         return error("上传图片异常，请联系管理员");

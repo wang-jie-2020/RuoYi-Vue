@@ -14,7 +14,8 @@ import com.google.code.kaptcha.Producer;
 import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.constant.CacheConstants;
 import com.ruoyi.framework.constant.Constants;
-import com.ruoyi.framework.core.domain.AjaxResult;
+import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.system.domain.vo.CaptchaVo;
 import com.ruoyi.framework.core.redis.RedisCache;
 import com.ruoyi.framework.utils.sign.Base64;
 import com.ruoyi.framework.utils.uuid.IdUtils;
@@ -43,14 +44,12 @@ public class CaptchaController
      * 生成验证码
      */
     @GetMapping("/captchaImage")
-    public AjaxResult getCode(HttpServletResponse response) throws IOException
+    public R<CaptchaVo> getCode(HttpServletResponse response) throws IOException
     {
-        AjaxResult ajax = AjaxResult.success();
         boolean captchaEnabled = configService.selectCaptchaEnabled();
-        ajax.put("captchaEnabled", captchaEnabled);
         if (!captchaEnabled)
         {
-            return ajax;
+            return R.ok(new CaptchaVo(null, null, false));
         }
 
         // 保存验证码信息
@@ -84,11 +83,9 @@ public class CaptchaController
         }
         catch (IOException e)
         {
-            return AjaxResult.error(e.getMessage());
+            return R.fail(e.getMessage());
         }
 
-        ajax.put("uuid", uuid);
-        ajax.put("img", Base64.encode(os.toByteArray()));
-        return ajax;
+        return R.ok(new CaptchaVo(uuid, Base64.encode(os.toByteArray()), true));
     }
 }

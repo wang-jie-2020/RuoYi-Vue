@@ -8,7 +8,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.framework.constant.Constants;
-import com.ruoyi.framework.core.domain.AjaxResult;
+import com.ruoyi.system.domain.vo.RouterVo;
+import com.ruoyi.framework.core.domain.R;
+import com.ruoyi.system.domain.vo.InfoVo;
+import com.ruoyi.system.domain.vo.LoginVo;
 import com.ruoyi.framework.core.domain.entity.SysMenu;
 import com.ruoyi.framework.core.domain.entity.SysUser;
 import com.ruoyi.framework.core.domain.model.LoginBody;
@@ -46,14 +49,12 @@ public class SysLoginController
      * @return 结果
      */
     @PostMapping("/login")
-    public AjaxResult login(@RequestBody LoginBody loginBody)
+    public R<LoginVo> login(@RequestBody LoginBody loginBody)
     {
-        AjaxResult ajax = AjaxResult.success();
         // 生成令牌
         String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(),
                 loginBody.getUuid());
-        ajax.put(Constants.TOKEN, token);
-        return ajax;
+        return R.ok(new LoginVo(token));
     }
 
     /**
@@ -62,7 +63,7 @@ public class SysLoginController
      * @return 用户信息
      */
     @GetMapping("getInfo")
-    public AjaxResult getInfo()
+    public R<InfoVo> getInfo()
     {
         LoginUser loginUser = SecurityUtils.getLoginUser();
         SysUser user = loginUser.getUser();
@@ -75,11 +76,7 @@ public class SysLoginController
             loginUser.setPermissions(permissions);
             tokenService.refreshToken(loginUser);
         }
-        AjaxResult ajax = AjaxResult.success();
-        ajax.put("user", user);
-        ajax.put("roles", roles);
-        ajax.put("permissions", permissions);
-        return ajax;
+        return R.ok(new InfoVo(user, roles, permissions));
     }
 
     /**
@@ -88,10 +85,10 @@ public class SysLoginController
      * @return 路由信息
      */
     @GetMapping("getRouters")
-    public AjaxResult getRouters()
+    public R<List<RouterVo>> getRouters()
     {
         Long userId = SecurityUtils.getUserId();
         List<SysMenu> menus = menuService.selectMenuTreeByUserId(userId);
-        return AjaxResult.success(menuService.buildMenus(menus));
+        return R.ok(menuService.buildMenus(menus));
     }
 }

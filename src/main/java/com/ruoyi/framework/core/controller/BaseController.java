@@ -11,7 +11,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.ruoyi.framework.constant.HttpStatus;
-import com.ruoyi.framework.core.domain.AjaxResult;
+import com.ruoyi.framework.core.domain.R;
 import com.ruoyi.framework.core.domain.model.LoginUser;
 import com.ruoyi.framework.core.page.PageDomain;
 import com.ruoyi.framework.core.page.TableDataInfo;
@@ -69,9 +69,9 @@ public class BaseController
     /**
      * 响应请求分页数据
      */
-    protected TableDataInfo getDataTable(IPage<?> page)
+    protected <T> TableDataInfo<T> getDataTable(IPage<T> page)
     {
-        TableDataInfo rspData = new TableDataInfo();
+        TableDataInfo<T> rspData = new TableDataInfo<>();
         rspData.setCode(HttpStatus.SUCCESS);
         rspData.setMsg("查询成功");
         rspData.setRows(page.getRecords());
@@ -82,49 +82,49 @@ public class BaseController
     /**
      * 返回成功
      */
-    public AjaxResult success()
+    public <T> R<T> success()
     {
-        return AjaxResult.success();
+        return R.ok();
     }
 
     /**
      * 返回失败消息
      */
-    public AjaxResult error()
+    public <T> R<T> error()
     {
-        return AjaxResult.error();
+        return R.fail();
     }
 
     /**
      * 返回成功消息
      */
-    public AjaxResult success(String message)
+    public <T> R<T> success(String message)
     {
-        return AjaxResult.success(message);
+        return R.ok(null, message);
     }
-    
+
     /**
-     * 返回成功消息
+     * 返回成功数据
      */
-    public AjaxResult success(Object data)
+    public <T> R<T> success(T data)
     {
-        return AjaxResult.success(data);
+        return R.ok(data);
     }
 
     /**
      * 返回失败消息
      */
-    public AjaxResult error(String message)
+    public <T> R<T> error(String message)
     {
-        return AjaxResult.error(message);
+        return R.fail(message);
     }
 
     /**
      * 返回警告消息
      */
-    public AjaxResult warn(String message)
+    public <T> R<T> warn(String message)
     {
-        return AjaxResult.warn(message);
+        return R.warn(message);
     }
 
     /**
@@ -133,9 +133,9 @@ public class BaseController
      * @param rows 影响行数
      * @return 操作结果
      */
-    protected AjaxResult toAjax(int rows)
+    protected <T> R<T> toAjax(int rows)
     {
-        return rows > 0 ? AjaxResult.success() : AjaxResult.error();
+        return rows > 0 ? R.ok() : R.fail();
     }
 
     /**
@@ -144,18 +144,11 @@ public class BaseController
      * @param result 结果
      * @return 操作结果
      */
-    protected AjaxResult toAjax(boolean result)
+    protected <T> R<T> toAjax(boolean result)
     {
-        return result ? success() : error();
+        return result ? R.ok() : R.fail();
     }
 
-    /**
-     * 页面跳转
-     */
-    public String redirect(String url)
-    {
-        return StringUtils.format("redirect:{}", url);
-    }
 
     /**
      * 获取用户缓存信息

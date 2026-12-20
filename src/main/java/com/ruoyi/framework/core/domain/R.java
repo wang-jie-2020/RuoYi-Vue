@@ -17,6 +17,8 @@ public class R<T> implements Serializable
 
     /** 失败 */
     public static final int FAIL = HttpStatus.ERROR;
+    /** 警告 */
+    public static final int WARN = HttpStatus.WARN;
 
     private int code;
 
@@ -37,6 +39,11 @@ public class R<T> implements Serializable
     public static <T> R<T> ok(T data, String msg)
     {
         return restResult(data, SUCCESS, msg);
+    }
+
+    public static <T> R<T> warn(String msg)
+    {
+        return restResult(null, WARN, msg);
     }
 
     public static <T> R<T> fail()
