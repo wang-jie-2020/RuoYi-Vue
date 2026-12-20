@@ -1,4 +1,4 @@
-package com.ruoyi.web.controller.common;
+package com.ruoyi.system.controller.common;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -12,7 +12,7 @@ import java.lang.annotation.Target;
 /**
  * 自定义xss校验注解
  *  1. {@link SysUser#getNickName()}
- *  2. {@link com.ruoyi.web.controller.system.SysUserController#add(SysUser)}
+ *  2. {@link com.ruoyi.system.controller.SysUserController#add(SysUser)}
  * @author ruoyi
  */
 @Retention(RetentionPolicy.RUNTIME)

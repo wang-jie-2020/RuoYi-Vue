@@ -1,4 +1,4 @@
-package com.ruoyi.web.controller.monitor;
+package com.ruoyi.system.controller.monitor;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.ruoyi.web.controller.monitor;
+package com.ruoyi.system.controller.monitor;
 
 import java.util.ArrayList;
 import java.util.Collection;
