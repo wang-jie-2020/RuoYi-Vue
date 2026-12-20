@@ -6,7 +6,7 @@ import java.nio.file.Paths;
 import java.util.Objects;
 import org.apache.commons.io.FilenameUtils;
 import org.springframework.web.multipart.MultipartFile;
-import com.ruoyi.framework.config.RuoYiConfig;
+import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.constant.Constants;
 import com.ruoyi.framework.exception.file.FileNameLengthLimitExceededException;
 import com.ruoyi.framework.exception.file.FileSizeLimitExceededException;

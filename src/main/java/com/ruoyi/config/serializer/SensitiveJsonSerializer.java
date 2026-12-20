@@ -1,4 +1,4 @@
-package com.ruoyi.framework.config.serializer;
+package com.ruoyi.config.serializer;
 
 import java.io.IOException;
 import java.util.Objects;

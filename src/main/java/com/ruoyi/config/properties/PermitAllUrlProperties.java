@@ -1,4 +1,4 @@
-package com.ruoyi.framework.config.properties;
+package com.ruoyi.config.properties;
 
 import java.util.ArrayList;
 import java.util.List;

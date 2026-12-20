@@ -14,7 +14,7 @@ import com.ruoyi.framework.utils.StringUtils;
 /**
  * Repeatable 过滤器
  *     --> 1.通过FilterRegistrationBean 注册 (也可通过xml注册)
- *       {@link com.ruoyi.framework.config.FilterConfig#someFilterRegistration()}
+ *       {@link com.ruoyi.config.FilterConfig#someFilterRegistration()}
  *
  *     --> 2.如果对 inputStream 进行读取需要回拨
  *      {@link RepeatedlyRequestWrapper}

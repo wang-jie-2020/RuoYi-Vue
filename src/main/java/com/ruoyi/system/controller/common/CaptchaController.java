@@ -11,7 +11,7 @@ import org.springframework.util.FastByteArrayOutputStream;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.google.code.kaptcha.Producer;
-import com.ruoyi.framework.config.RuoYiConfig;
+import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.constant.CacheConstants;
 import com.ruoyi.framework.constant.Constants;
 import com.ruoyi.framework.core.domain.AjaxResult;

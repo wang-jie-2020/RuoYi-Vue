@@ -1,4 +1,4 @@
-package com.ruoyi.framework.config;
+package com.ruoyi.config;
 
 import java.nio.charset.Charset;
 import org.springframework.data.redis.serializer.RedisSerializer;

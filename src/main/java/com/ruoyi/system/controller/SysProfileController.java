@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.ruoyi.framework.annotation.Log;
-import com.ruoyi.framework.config.RuoYiConfig;
+import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.core.controller.BaseController;
 import com.ruoyi.framework.core.domain.AjaxResult;
 import com.ruoyi.framework.core.domain.entity.SysUser;

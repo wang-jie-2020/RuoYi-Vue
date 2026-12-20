@@ -3,7 +3,7 @@ package com.ruoyi.framework.storage;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import com.ruoyi.framework.config.RuoYiConfig;
+import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.framework.utils.file.FileUploadUtils;
 import com.ruoyi.framework.utils.file.FileUtils;

@@ -1,4 +1,4 @@
-package com.ruoyi.framework.config;
+package com.ruoyi.config;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -21,7 +21,7 @@ import com.alibaba.druid.spring.boot.autoconfigure.properties.DruidStatPropertie
 import com.alibaba.druid.util.Utils;
 import com.ruoyi.framework.enums.DataSourceType;
 import com.ruoyi.framework.utils.spring.SpringUtils;
-import com.ruoyi.framework.config.properties.DruidProperties;
+import com.ruoyi.config.properties.DruidProperties;
 import com.ruoyi.framework.datasource.DynamicDataSource;
 
 /**

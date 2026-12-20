@@ -13,13 +13,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-import com.ruoyi.framework.config.RuoYiConfig;
+import com.ruoyi.config.RuoYiConfig;
 import com.ruoyi.framework.constant.Constants;
 import com.ruoyi.framework.core.domain.AjaxResult;
 import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.framework.utils.file.FileUploadUtils;
 import com.ruoyi.framework.utils.file.FileUtils;
-import com.ruoyi.framework.config.ServerConfig;
+import com.ruoyi.config.ServerConfig;
 import com.ruoyi.framework.storage.StorageService;
 
 /**

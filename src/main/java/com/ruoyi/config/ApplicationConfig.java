@@ -1,4 +1,4 @@
-package com.ruoyi.framework.config;
+package com.ruoyi.config;
 
 import java.util.TimeZone;
 import org.mybatis.spring.annotation.MapperScan;

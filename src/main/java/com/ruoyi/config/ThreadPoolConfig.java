@@ -1,4 +1,4 @@
-package com.ruoyi.framework.config;
+package com.ruoyi.config;
 
 import com.ruoyi.framework.utils.Threads;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;

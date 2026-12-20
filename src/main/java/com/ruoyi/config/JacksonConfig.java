@@ -1,4 +1,4 @@
-package com.ruoyi.framework.config;
+package com.ruoyi.config;
 
 import java.io.IOException;
 import com.fasterxml.jackson.core.JsonGenerator;
