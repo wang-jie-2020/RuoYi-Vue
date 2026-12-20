@@ -9,12 +9,10 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.ruoyi.framework.annotation.DataSource;
 import com.ruoyi.framework.constant.CacheConstants;
 import com.ruoyi.framework.constant.UserConstants;
 import com.ruoyi.framework.core.redis.RedisCache;
 import com.ruoyi.framework.core.text.Convert;
-import com.ruoyi.framework.enums.DataSourceType;
 import com.ruoyi.framework.exception.ServiceException;
 import com.ruoyi.framework.utils.StringUtils;
 import com.ruoyi.system.domain.SysConfig;
@@ -51,7 +49,6 @@ public class SysConfigServiceImpl implements ISysConfigService
      * @return 参数配置信息
      */
     @Override
-    @DataSource(DataSourceType.MASTER)
     public SysConfig selectConfigById(Long configId)
     {
         SysConfig config = new SysConfig();

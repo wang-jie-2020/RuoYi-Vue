@@ -94,64 +94,45 @@ spring:
         max-wait: -1ms
 
   datasource:
-      type: com.alibaba.druid.pool.DruidDataSource
-      driverClassName: com.mysql.cj.jdbc.Driver
+    dynamic:
+      # 默认数据源
+      primary: master
+      # 未匹配到 key 时回退默认源
+      strict: false
+      datasource:
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://localhost:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+          username: root
+          password: 123456
+      # Druid 全局连接池参数
       druid:
-          # 主库数据源
-          master:
-              url: jdbc:mysql://localhost:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-              username: root
-              password: 123456
-          # 从库数据源
-          slave:
-              # 从数据源开关/默认关闭
-              enabled: false
-              url: 
-              username: 
-              password: 
-          # 初始连接数
-          initialSize: 5
-          # 最小连接池数量
-          minIdle: 10
-          # 最大连接池数量
-          maxActive: 20
-          # 配置获取连接等待超时的时间
-          maxWait: 60000
-          # 配置连接超时时间
-          connectTimeout: 30000
-          # 配置网络超时时间
-          socketTimeout: 60000
-          # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
-          timeBetweenEvictionRunsMillis: 60000
-          # 配置一个连接在池中最小生存的时间，单位是毫秒
-          minEvictableIdleTimeMillis: 300000
-          # 配置一个连接在池中最大生存的时间，单位是毫秒
-          maxEvictableIdleTimeMillis: 900000
-          # 配置检测连接是否有效
-          validationQuery: SELECT 1 FROM DUAL
-          testWhileIdle: true
-          testOnBorrow: false
-          testOnReturn: false
-          webStatFilter: 
-              enabled: true
-          statViewServlet:
-              enabled: true
-              # 设置白名单，不填则允许所有访问
-              allow:
-              url-pattern: /druid/*
-              # 控制台管理用户名和密码
-              login-username: ruoyi
-              login-password: 123456
-          filter:
-              stat:
-                  enabled: true
-                  # 慢SQL记录
-                  log-slow-sql: true
-                  slow-sql-millis: 1000
-                  merge-sql: true
-              wall:
-                  config:
-                      multi-statement-allow: true
+        initial-size: 5
+        min-idle: 10
+        max-active: 20
+        max-wait: 60000
+        connect-timeout: 30000
+        socket-timeout: 60000
+        time-between-eviction-runs-millis: 60000
+        min-evictable-idle-time-millis: 300000
+        max-evictable-idle-time-millis: 900000
+        validation-query: SELECT 1 FROM DUAL
+        test-while-idle: true
+        test-on-borrow: false
+        test-on-return: false
+        pool-prepared-statements: true
+        max-pool-prepared-statement-per-connection-size: 20
+        filters: stat,wall
+        use-global-data-source-stat: true
+        connection-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=1000
+    # Druid 监控控制台（DruidMonitorConfig 手动装配）
+    druid:
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ruoyi
+        login-password: 123456
+
 
 # token配置
 token:
@@ -181,11 +162,3 @@ swagger:
   # 请求前缀
   pathMapping: /dev-api
 
-# 防止XSS攻击
-xss:
-  # 过滤开关
-  enabled: true
-  # 排除链接（多个用逗号分隔）
-  excludes: /system/notice
-  # 匹配链接
-  urlPatterns: /system/*,/monitor/*,/tool/*

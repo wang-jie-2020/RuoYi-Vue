@@ -18,6 +18,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>        <spring-boot.version>2.5.15</spring-boot.version>
         <druid.version>1.2.23</druid.version>
+        <dynamic-datasource.version>3.5.2</dynamic-datasource.version>
         <bitwalker.version>1.21</bitwalker.version>
         <swagger.version>3.0.0</swagger.version>
         <kaptcha.version>2.3.3</kaptcha.version>
@@ -99,8 +100,15 @@
             <!-- 阿里数据库连接池 -->
             <dependency>
                 <groupId>com.alibaba</groupId>
-                <artifactId>druid-spring-boot-starter</artifactId>
+                <artifactId>druid</artifactId>
                 <version>${druid.version}</version>
+            </dependency>
+
+            <!-- 动态数据源 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+                <version>${dynamic-datasource.version}</version>
             </dependency>
 
             <!-- 解析客户端操作系统、浏览器等 -->
@@ -270,6 +278,12 @@
             <artifactId>jjwt</artifactId>
         </dependency>
 
+        <!-- jjwt 0.9.x 运行时依赖 javax.xml.bind（JDK9+ 已移除，原先靠 druid-starter 传递带入） -->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+        </dependency>
+
         <!-- redis 缓存操作 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -295,10 +309,14 @@
             <version>${aws.s3.version}</version>
         </dependency>
 
-        <!-- 阿里数据库连接池 -->
+        <!-- 阿里数据库连接池 + 动态数据源（多数据源用 @DS("key") 切换） -->
         <dependency>
             <groupId>com.alibaba</groupId>
-            <artifactId>druid-spring-boot-starter</artifactId>
+            <artifactId>druid</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
         </dependency>
 
         <!-- 验证码 -->
